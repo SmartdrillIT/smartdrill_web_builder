@@ -47,15 +47,6 @@ export default function Home() {
             Expertos en reparación de hardware, micro-soldadura y software. 
             Diagnóstico transparente y repuestos de calidad original.
           </p>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-             <button className="bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200 px-8 py-3.5 rounded-full font-bold transition-colors shadow-lg hover:shadow-xl flex items-center gap-2">
-                Ver Servicios
-             </button>
-             <button className="px-8 py-3.5 rounded-full font-bold border-2 border-zinc-200 bg-white/50 text-zinc-900 hover:bg-zinc-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition-all backdrop-blur-sm flex items-center gap-2">
-                Solicitar Presupuesto
-             </button>
-          </div>
         </div>
       </section>
 
@@ -86,10 +77,10 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               
               <CheckCircle2 className="w-12 h-12 text-emerald-600 dark:text-emerald-500 mb-6 shadow-sm" />
-              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-3">Repuestos Premium</h3>
+              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-3">Repuestos de Calidad</h3>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
                 Utilizamos componentes de calidad original para garantizar la durabilidad. 
-                <span className="text-emerald-600 dark:text-emerald-400 block mt-2">Garantía escrita de 90 días.</span>
+                <span className="text-emerald-600 dark:text-emerald-400 block mt-2"></span>
               </p>
             </div>
 
@@ -100,9 +91,9 @@ export default function Home() {
                <div className="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 mb-6">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-emerald-600 dark:text-emerald-500"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                </div>
-              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-3">Reparaciones Express</h3>
+              <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-3">Reparaciones Instantáneas</h3>
               <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed font-medium">
-                Cambios de pantalla y batería en el acto (según modelo).
+                Cambios de pantalla, bateria, micro-soldadura y más.
                 <span className="block text-zinc-900 dark:text-white mt-2">Tu tiempo vale oro.</span>
               </p>
             </div>
