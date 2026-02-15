@@ -1,52 +1,117 @@
 'use client';
-import { useEffect, useRef, useState } from "react";
 
-const SERVICES = [
-  { title: "Reparación de celulares", desc: "Todas las marcas y modelos." },
-  { title: "Computadoras y laptops", desc: "Hardware y software." },
-  { title: "Cambio de pin de carga", desc: "Con repuestos de calidad." },
-  { title: "Quitar cuentas Google", desc: "Ayuda en recuperación y desbloqueo." },
-  { title: "Diagnóstico rápido", desc: "Evaluación profesional sin compromiso." },
-  { title: "Garantía de servicio", desc: "Respaldo en cada reparación." },
+import { useEffect, useRef, useState } from "react";
+import { Smartphone, Laptop, Zap, Lock, FileSearch, ShieldCheck } from "lucide-react";
+
+// 1. Tipado fuerte para los datos
+interface ServiceItem {
+  title: string;
+  desc: string;
+  icon: React.ElementType;
+}
+
+const SERVICES: ServiceItem[] = [
+  { 
+    title: "Reparación de celulares", 
+    desc: "Diagnóstico y reparación para todas las marcas y modelos.",
+    icon: Smartphone 
+  },
+  { 
+    title: "Computadoras y laptops", 
+    desc: "Mantenimiento de hardware, software y optimización.",
+    icon: Laptop 
+  },
+  { 
+    title: "Cambio de pin de carga", 
+    desc: "Soldadura de precisión con repuestos de alta calidad.",
+    icon: Zap 
+  },
+  { 
+    title: "Correo Google", 
+    desc: "Si te olvidaste tu cuenta te ayudamos a recuperarla.",
+    icon: Lock 
+  },
+  { 
+    title: "Diagnóstico rápido", 
+    desc: "Evaluación profesional detallada sin compromiso.",
+    icon: FileSearch 
+  },
+  { 
+    title: "Garantía de servicio", 
+    desc: "Respaldo total en cada una de nuestras reparaciones.",
+    icon: ShieldCheck 
+  },
 ];
 
 export default function ServicesGrid() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
-      <h2 className="text-3xl font-semibold tracking-tight">¿Qué hacemos?</h2>
-      <p className="mt-3 max-w-2xl text-zinc-600 dark:text-zinc-400">
-        Reparación de celulares, computadoras, cambio de pin de carga y gestión de cuentas Google.
-      </p>
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {SERVICES.map((s, i) => (
-          <Reveal key={i}>
-            <div className="rounded-2xl border border-black/10 bg-white/60 p-6 shadow-sm dark:border-white/10 dark:bg-black/40">
-              <h3 className="text-lg font-medium">{s.title}</h3>
-              <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{s.desc}</p>
-            </div>
-          </Reveal>
-        ))}
+    <section className="relative overflow-hidden bg-zinc-50 py-24 dark:bg-zinc-950">
+      {/* Fondo decorativo sutil (opcional) */}
+      {/* <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div> */}
+
+      <div className="relative mx-auto max-w-6xl px-6">
+        <div className="mb-16 text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
+            ¿Qué hacemos?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+            Soluciones tecnológicas integrales. Desde reparaciones complejas hasta mantenimiento preventivo.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s, i) => (
+            // Añadimos un delay basado en el índice para el efecto cascada
+            <Reveal key={s.title} delay={i * 100}>
+              <ServiceCard service={s} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function Reveal({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+// 2. Extracción de la tarjeta para limpieza y mejores efectos hover
+function ServiceCard({ service }: { service: ServiceItem }) {
+  const Icon = service.icon;
+  
+  return (
+    <div className="group relative h-full rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/50">
+      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300">
+        <Icon size={24} strokeWidth={2} />
+      </div>
+      <h3 className="mb-2 text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+        {service.title}
+      </h3>
+      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {service.desc}
+      </p>
+    </div>
+  );
+}
+
+// 3. Componente Reveal optimizado
+function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const element = ref.current;
+    if (!element) return;
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setVisible(true);
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(element); // Dejar de observar una vez animado
+        }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2, rootMargin: "50px" }
     );
-    observer.observe(el);
+
+    observer.observe(element);
+
     return () => observer.disconnect();
   }, []);
 
@@ -54,9 +119,9 @@ function Reveal({ children }: { children: React.ReactNode }) {
     <div
       ref={ref}
       style={{
-        transform: visible ? "translateY(0px)" : "translateY(20px)",
-        opacity: visible ? 1 : 0,
-        transition: "all 600ms cubic-bezier(0.22, 1, 0.36, 1)",
+        transform: isVisible ? "translateY(0)" : "translateY(24px)",
+        opacity: isVisible ? 1 : 0,
+        transition: `all 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`, // Añadido delay dinámico
       }}
     >
       {children}

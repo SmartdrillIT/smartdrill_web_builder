@@ -20,50 +20,95 @@ export default function Servicios() {
           
           <p className="max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
             Ofrecemos soluciones técnicas de alta calidad. Especialistas en 
-            <span className="font-medium text-zinc-900 dark:text-zinc-200"> reparación integral </span> 
-            para celulares y computadoras con entrega inmediata y garantía por escrito.
+            <span className="font-medium text-zinc-900 dark:text-zinc-200"> reparación </span> 
+            para celulares y computadoras con entrega inmediata y garantía.
           </p>
         </header>
       </section>
 
-      <section className="pb-24">
+      {/* <section className="pb-24">
         <ServicesGrid />
-      </section>
+      </section> */}
 
       <section className="mx-auto max-w-6xl px-6 pb-28">
         <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6 text-center">Servicios específicos</h2>
         <p className="text-zinc-600 dark:text-zinc-400 text-center mb-12 max-w-2xl mx-auto">Soluciones concretas para problemas frecuentes en smartphones.</p>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <ServiceCard
-            title="Quitar cuentas Google"
-            desc="Eliminación segura de bloqueo de cuenta en cualquier modelo."
-            img="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800&auto=format&fit=crop"
+            title="Google"
+            desc="Si te olvidaste tu cuenta Google, te ayudamos."
+            img="https://img2.elyerromenu.com/images/serviciotmc-dtd/eliminar-cuenta-google-frp-en-dispositivos-modernos/img.webp"
           />
           <ServiceCard
-            title="Secado por humedad"
+            title="Mantenimiento"
             desc="Tratamiento de placas y conectores tras contacto con líquidos."
             img="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop"
           />
           <ServiceCard
-            title="Reparación de cualquier modelo"
-            desc="Diagnóstico y reparación de hardware y software multimarcas."
+            title="Reparación de Computadoras"
+            desc="Diagnóstico, reparación de hardware y software en multimarcas: Dell, Lenovo, HP, Acer, etc."
             img="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop"
           />
           <ServiceCard
-            title="Quitar PayJoy"
-            desc="Retiro de restricciones financieras vinculadas al dispositivo."
-            img="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop"
+            title="Cambio de pin de carga"
+            desc="Cambio de pin de carga, placas de carga para dispositivos Android y iOS, de todos los modelos."
+            img="https://s.alicdn.com/@sc04/kf/Hfe9a62547f354e7cb713cdc84f6c2b9cR/251097027/Hfe9a62547f354e7cb713cdc84f6c2b9cR.jpg"
           />
           <ServiceCard
-            title="Quitar Happy Cell"
-            desc="Eliminación de bloqueo y gestor externo para recuperar funciones."
-            img="https://images.unsplash.com/photo-1554866585-cd948c2c1efe?q=80&w=800&auto=format&fit=crop"
+            title="Cambio de baterías"
+            desc="Cambio de baterías para dispositivos Android y iOS, de todos los modelos."
+            img="https://s.alicdn.com/@sc02/kf/HTB1LzGmXPLuK1Rjy0Fhq6xpdFXa1/231480107/HTB1LzGmXPLuK1Rjy0Fhq6xpdFXa1.jpg"
           />
           <ServiceCard
             title="Eliminación de virus"
             desc="Limpieza de malware y optimización del rendimiento general."
-            img="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?q=80&w=800&auto=format&fit=crop"
+            img="https://enhacke.com/franquias/2/7243025/editor-html/12818384.jpg"
           />
+          <ServiceCard
+            title="Camaras"
+            desc="Cambio de cámaras y vidrios para dispositivos Android y iOS, de todos los modelos."
+            img="https://img.freepik.com/fotos-premium/ranura-camara-celular-desarmada_663363-439.jpg"
+          />
+          <ServiceCard
+            title="Display, pantalla, modulo LCD"
+            desc="Cambio de display de las diferentes calidades: TFT, INCELL, OLED, AMOLED, ORIGINAL, con o sin marco, para dispositivos Android y iOS, de todos los modelos."
+            img="/Display.jpg"
+          />
+          <ServiceCard
+            title="Micro soldadura"
+            desc="Cambios de FPC, ICE o CRISTAL, Condensadores, Filtros de señal, Aplificadores de señal, ICE de carga."
+            img="https://i0.wp.com/www.rapidmovil.es/wp-content/uploads/2020/12/motherboard_banner1-e1608386959676.jpg?fit=768%2C320&ssl=1"
+          />
+          <ServiceCard
+            title="Altavoz - Parlante - Microfono - Antenas SIGNAL"
+            desc="Cambio para todas las marcas y modelos de dispositivos Android y iOS."
+            img="/ParlanteMicrofono.png"
+          />
+          <ServiceCard
+            title="Venta de Chips"
+            desc="Chips de Claro, Movistar, Tuenti."
+            img="/Chips.png"
+          />
+          <ServiceCard
+            title="Accesorios"
+            desc="Venta de cargadores, micas, cables, adaptadores, etc, en las diferentes marcas y modelos de dispositivos Android y iOS."
+            img="/Accesorios.png"
+          />
+          <ServiceCard
+            title="Reballing"
+            desc="Soldadura de componentes (CPU, memoria, IC de carga) en la placa base, de todos los modelos."
+            img="https://i.ytimg.com/vi/CTm72Ey09To/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGFUgXChlMA8=&rs=AOn4CLC6Y0D0Ja16DXr-3yCpLKdFTNreqA"
+          />
+          {/* <ServiceCard
+            title="."
+            desc="."
+            img="."
+          />
+          <ServiceCard
+            title=""
+            desc=""
+            img=""
+          /> */}
         </div>
       </section>
     </main>
@@ -80,10 +125,10 @@ function ServiceCard({ title, desc, img }: { title: string; desc: string; img: s
       <div className="p-5">
         <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">{title}</h3>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{desc}</p>
-        <div className="mt-4 flex items-center gap-2">
+        {/* <div className="mt-4 flex items-center gap-2">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-blue-600"></span>
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Servicio certificado</span>
-        </div>
+        </div> */}
       </div>
     </div>
   );
