@@ -1,126 +1,149 @@
-// // Definimos la URL base
-// export const API_URL = process.env.NEXT_PUBLIC_API_URL;
+// privateService.js
 
-// // --- CORE: Lógica de Peticiones Nativa ---
-// export const apiRequest = async (endpoint, options = {}) => {
-//     // Usamos el objeto nativo Headers
-//     const headers = new Headers();
-//     headers.append('Accept', 'application/json');
+// Definimos la URL base de tu Laravel (ej: http://localhost:8000/api)
+export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-//     // Autenticación (Solo en el cliente)
-//     if (typeof window !== 'undefined') {
-//         const token = localStorage.getItem('token'); 
-//         if (token) {
-//             headers.append('Authorization', `Bearer ${token}`);
-//         }
-//     }
+// --- CORE: Lógica de Peticiones Nativa ---
+/**
+ * Función base para realizar peticiones fetch al backend
+ */
+export const apiRequest = async (endpoint, options = {}) => {
+    const headers = new Headers();
+    headers.append('Accept', 'application/json');
 
-//     // Unir headers adicionales si existen
-//     if (options.headers) {
-//         Object.entries(options.headers).forEach(([key, value]) => {
-//             if (value !== undefined) headers.append(key, value);
-//         });
-//     }
+    // Autenticación: Obtenemos el token de Sanctum guardado en el login
+    if (typeof window !== 'undefined') {
+        const token = localStorage.getItem('token'); 
+        if (token) {
+            headers.append('Authorization', `Bearer ${token}`);
+        }
+    }
 
-//     const config = {
-//         method: options.method || 'GET', 
-//         headers: headers,
-//     };
+    // Mezclar headers personalizados si existen
+    if (options.headers) {
+        Object.entries(options.headers).forEach(([key, value]) => {
+            if (value !== undefined) headers.append(key, value);
+        });
+    }
 
-//     // Manejo del Cuerpo de la petición
-//     if (options.body) {
-//         if (options.body instanceof FormData) {
-//             // Con FormData, el navegador pone el Content-Type automáticamente con el boundary
-//             config.body = options.body;
-//         } else {
-//             headers.append('Content-Type', 'application/json');
-//             config.body = JSON.stringify(options.body);
-//         }
-//     }
+    const config = {
+        method: options.method || 'GET', 
+        headers: headers,
+    };
 
-//     try {
-//         const response = await fetch(`${API_URL}${endpoint}`, config);
+    // Manejo del cuerpo de la petición (JSON o FormData para imágenes)
+    if (options.body) {
+        if (options.body instanceof FormData) {
+            config.body = options.body;
+            // Nota: Fetch establece automáticamente el Content-Type para FormData
+        } else {
+            headers.append('Content-Type', 'application/json');
+            config.body = JSON.stringify(options.body);
+        }
+    }
 
-//         // Si hay un error (4xx o 5xx)
-//         if (!response.ok) {
-//             const errorData = await response.json().catch(() => ({}));
+    try {
+        const response = await fetch(`${API_URL}${endpoint}`, config);
+
+        // Manejo de errores de respuesta
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
             
-//             console.group("❌ ERROR DE PETICIÓN (PrivateService)");
-//             console.error(`Endpoint: ${endpoint}`);
-//             console.error(`Status: ${response.status}`);
-//             console.groupEnd();
+            // Si el token expiró o es inválido (401), limpiamos y redirigimos
+            if (response.status === 401 && typeof window !== 'undefined') {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '/distribuidores/login';
+            }
 
-//             // Manejo automático de sesión expirada
-//             if (response.status === 401 && typeof window !== 'undefined') {
-//                 localStorage.removeItem('token');
-//                 window.location.href = '/login';
-//             }
+            let errorMessage = errorData.message || `Error ${response.status}`;
+            const error = new Error(errorMessage);
+            error.status = response.status;
+            error.errors = errorData.errors; // Para validaciones de Laravel
+            throw error;
+        }
 
-//             // Construir mensaje de error amigable
-//             let errorMessage = errorData.message || `Error ${response.status}`;
-//             if (errorData.errors) {
-//                 const firstErrorKey = Object.keys(errorData.errors)[0];
-//                 errorMessage = errorData.errors[firstErrorKey][0];
-//             }
+        return await response.json();
+    } catch (error) {
+        console.error(`Fallo crítico en ${endpoint}:`, error.message);
+        throw error;
+    }
+};
 
-//             const error = new Error(errorMessage);
-//             error.status = response.status;
-//             error.data = errorData;
-//             throw error;
-//         }
+// ==========================================
+// SECCIÓN: AUTENTICACIÓN
+// ==========================================
 
-//         // Casos especiales de respuesta
-//         if (options.handleAs === 'blob') return response.blob();
-//         if (response.status === 204) return null;
+/**
+ * Inicia sesión (Genérico)
+ * @param {Object} credentials - { username, password }
+ */
+export const login = (credentials) => 
+    apiRequest('/login', { 
+        method: 'POST', 
+        body: credentials 
+    });
 
-//         // Respuesta exitosa JSON
-//         return await response.json();
+// Alias para mantener compatibilidad
+export const loginDistributor = login;
 
-//     } catch (error) {
-//         console.error(`🚨 Fallo crítico en ${endpoint}:`, error.message);
-//         throw error;
-//     }
-// };
+/**
+ * Registra un nuevo usuario (Genérico)
+ * @param {Object} userData - { name, username, email, phone, password, password_confirmation }
+ */
+export const register = (userData) => 
+    apiRequest('/register', { 
+        method: 'POST', 
+        body: userData 
+    });
 
-// // ==========================================
-// // SECCIÓN: EXPORTS (Mantenemos tu misma interfaz)
-// // ==========================================
+// Alias para mantener compatibilidad
+export const registerDistributor = register;
 
-// export const logout = () => apiRequest('/logout', { method: 'POST' });
+/**
+ * Cierra la sesión y elimina el token del backend
+ */
+export const logout = () => 
+    apiRequest('/logout', { method: 'POST' })
+    .finally(() => {
+        if (typeof window !== 'undefined') {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+        }
+    });
 
-// // PROYECTOS
-// export const getProjects = () => apiRequest('/projects');
-// export const getProjectById = (id) => apiRequest(`/projects/${id}`);
-// export const addProject = (data) => apiRequest('/projects', { method: 'POST', body: data });
-// export const updateProject = (id, data) => apiRequest(`/projects/${id}`, { method: 'PUT', body: data });
-// export const deleteProject = (id) => apiRequest(`/projects/${id}`, { method: 'DELETE' });
+export const logoutDistributor = logout;
 
-// // HISTORIAL
-// export const getHistories = () => apiRequest('/histories');
-// export const getHistoryById = (id) => apiRequest(`/histories/${id}`);
-// export const addHistory = (data) => apiRequest('/histories', { method: 'POST', body: data });
+// ==========================================
+// SECCIÓN: REPARACIONES
+// ==========================================
 
-// // GITHUB
-// export const getGitHistory = (projectId, branch = 'main') => apiRequest(`/projects/${projectId}/git-history?branch=${branch}`);
-// export const getGitBranches = (projectId) => apiRequest(`/projects/${projectId}/git-branches`);
-// export const getGitCollaborators = (projectId) => apiRequest(`/projects/${projectId}/git-collaborators`);
+/**
+ * Obtiene todas las reparaciones del distribuidor autenticado
+ * GET /api/reparaciones
+ */
+export const getReparaciones = () => apiRequest('/reparaciones');
 
-// // PASANTES
-// export const getInterns = () => apiRequest('/interns');
-// export const addIntern = (data) => apiRequest('/interns', { method: 'POST', body: data });
-// export const updateIntern = (id, data) => apiRequest(`/interns/${id}`, { method: 'PUT', body: data });
-// export const deleteIntern = (id) => apiRequest(`/interns/${id}`, { method: 'DELETE' });
+/**
+ * Obtiene el detalle de una reparación específica
+ */
+export const getReparacionById = (id) => apiRequest(`/reparaciones/${id}`);
 
-// // ASISTENCIA
-// export const getAttendanceByDate = (date) => apiRequest(`/assistance/porFecha/${date}`); 
-// export const saveAttendance = (data) => apiRequest('/assistance', { method: 'POST', body: data });
-// export const getCalendarSummary = (year, month) => apiRequest(`/asistencia/resumen/${year}/${month}`);
+/**
+ * Registra una nueva orden de reparación
+ * @param {Object|FormData} reparacionData 
+ */
+export const createReparacion = (reparacionData) => 
+    apiRequest('/reparaciones', { 
+        method: 'POST', 
+        body: reparacionData 
+    });
 
-// // CALIFICACIONES
-// export const getInternQualifications = (internId) => apiRequest(`/qualifications/${internId}`);
-// export const addQualification = (data) => apiRequest('/qualifications', { method: 'POST', body: data });
-// export const updateQualification = (id, data) => apiRequest(`/qualifications/${id}`, { method: 'PUT', body: data });
-// export const deleteQualification = (id) => apiRequest(`/qualifications/${id}`, { method: 'DELETE' });
-
-// // ADMINISTRACIÓN
-// export const registerSystemUser = (userData) => apiRequest('/admin/users', { method: 'POST', body: userData });
+/**
+ * Actualiza una reparación existente
+ */
+export const updateReparacion = (id, reparacionData) => 
+    apiRequest(`/reparaciones/${id}`, { 
+        method: 'PUT', // O 'PATCH' según tu API
+        body: reparacionData 
+    });

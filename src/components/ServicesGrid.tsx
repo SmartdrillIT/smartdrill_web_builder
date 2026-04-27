@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
-import { Smartphone, Laptop, Zap, Lock, FileSearch, ShieldCheck } from "lucide-react";
+import { Smartphone, Laptop, Zap, Lock, FileSearch, ShieldCheck, Plus } from "lucide-react";
 
-// 1. Tipado fuerte para los datos
+// 1. Tipado fuerte para los datos (CONTENIDO INTACTO)
 interface ServiceItem {
   title: string;
   desc: string;
@@ -45,25 +45,30 @@ const SERVICES: ServiceItem[] = [
 
 export default function ServicesGrid() {
   return (
-    <section className="relative overflow-hidden bg-zinc-50 py-24 dark:bg-zinc-950">
-      {/* Fondo decorativo sutil (opcional) */}
-      {/* <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div> */}
-
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="mb-16 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-4xl">
+    <section className="relative w-full">
+      {/* El fondo lo maneja la página principal, aquí dejamos transparente para ver la grilla */}
+      
+      <div className="relative mx-auto max-w-7xl">
+        <div className="mb-16 md:text-center max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 mb-4 opacity-50">
+             
+             
+             
+          </div>
+          
+          <h2 className="text-3xl md:text-5xl font-display font-bold uppercase tracking-tighter text-zinc-900 dark:text-white mb-6">
             ¿Qué hacemos?
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+          
+          <p className="font-tech text-sm md:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed border-l-2 border-zinc-300 dark:border-zinc-800 pl-4 md:border-none md:pl-0">
             Soluciones tecnológicas integrales. Desde reparaciones complejas hasta mantenimiento preventivo.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {SERVICES.map((s, i) => (
-            // Añadimos un delay basado en el índice para el efecto cascada
-            <Reveal key={s.title} delay={i * 100}>
-              <ServiceCard service={s} />
+            <Reveal key={s.title} delay={i * 50}>
+              <ServiceCard service={s}/>
             </Reveal>
           ))}
         </div>
@@ -72,26 +77,46 @@ export default function ServicesGrid() {
   );
 }
 
-// 2. Extracción de la tarjeta para limpieza y mejores efectos hover
-function ServiceCard({ service }: { service: ServiceItem }) {
+// 2. Tarjeta rediseñada estilo "Tech Module"
+function ServiceCard({ service }: { service: ServiceItem }) { 
   const Icon = service.icon;
+  // Formato número estilo "01", "02"...
+  // const num = (index + 1).toString().padStart(2, '0');
   
   return (
-    <div className="group relative h-full rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/50">
-      <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300">
-        <Icon size={24} strokeWidth={2} />
+    <div className="group relative h-full bg-zinc-100 dark:bg-[#0a0a0a] border border-zinc-300 dark:border-zinc-800 hover:border-purple-500/50 dark:hover:border-purple-500/50 transition-all duration-300 p-6 md:p-8 flex flex-col justify-between overflow-hidden">
+      
+      {/* Decoración Hover: Gradiente sutil */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      
+      {/* Decoración esquinas */}
+      <Plus className="absolute top-2 right-2 text-zinc-400/30 w-3 h-3" />
+      <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-purple-500 group-hover:w-full transition-all duration-500 ease-out" />
+
+      {/* Header de la tarjeta */}
+      <div className="relative z-10 mb-8 flex justify-between items-start">
+        <div className="w-12 h-12 flex items-center justify-center bg-zinc-200 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-purple-600 dark:text-purple-400 group-hover:scale-110 group-hover:bg-purple-500 group-hover:text-white transition-all duration-300 shadow-lg">
+            <Icon size={20} strokeWidth={1.5} />
+        </div>
+        {/* <span className="font-display text-4xl font-bold text-zinc-200 dark:text-zinc-800 group-hover:text-purple-500/10 transition-colors select-none">
+            {num}
+        </span> */}
       </div>
-      <h3 className="mb-2 text-xl font-semibold text-zinc-900 dark:text-zinc-100">
-        {service.title}
-      </h3>
-      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-        {service.desc}
-      </p>
+
+      {/* Contenido */}
+      <div className="relative z-10">
+        <h3 className="mb-3 text-lg font-display font-bold uppercase tracking-wide text-zinc-900 dark:text-zinc-100">
+          {service.title}
+        </h3>
+        <p className="font-tech text-xs md:text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+          {service.desc}
+        </p>
+      </div>
     </div>
   );
 }
 
-// 3. Componente Reveal optimizado
+// 3. Componente Reveal (Lógica optimizada, estilo intacto)
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -104,14 +129,13 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.unobserve(element); // Dejar de observar una vez animado
+          observer.unobserve(element);
         }
       },
-      { threshold: 0.2, rootMargin: "50px" }
+      { threshold: 0.1, rootMargin: "20px" }
     );
 
     observer.observe(element);
-
     return () => observer.disconnect();
   }, []);
 
@@ -119,9 +143,10 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
     <div
       ref={ref}
       style={{
-        transform: isVisible ? "translateY(0)" : "translateY(24px)",
+        transform: isVisible ? "translateY(0)" : "translateY(20px)",
         opacity: isVisible ? 1 : 0,
-        transition: `all 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94) ${delay}ms`, // Añadido delay dinámico
+        // Curva bezier más "mecánica/robótica"
+        transition: `all 600ms cubic-bezier(0.21, 1.02, 0.73, 1) ${delay}ms`, 
       }}
     >
       {children}

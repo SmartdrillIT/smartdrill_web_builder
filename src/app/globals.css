@@ -75,3 +75,30 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+
+
+
+/* Animaciones para el ticker */
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+          animation: scroll 40s linear infinite;
+        }
+        
+        /* Grilla técnica de fondo (Adaptable a Dark Mode) */
+        .bg-grid-tech {
+            background-image: linear-gradient(to right, #cbd5e1 1px, transparent 1px),
+                              linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Media Query para cambiar la grilla en modo oscuro */
+        @media (prefers-color-scheme: dark) {
+          .bg-grid-tech {
+             background-image: linear-gradient(to right, #1f1f22 1px, transparent 1px),
+                               linear-gradient(to bottom, #1f1f22 1px, transparent 1px);
+          }
+        }
