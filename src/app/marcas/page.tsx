@@ -8,7 +8,7 @@ import {
   Smartphone, Battery, Plug, Camera, Speaker, 
   Droplets, HelpCircle, ArrowLeft, PenLine
 } from "lucide-react";
-// Asegúrate de que esta ruta sea correcta en tu proyecto
+//ruta de modelos
 import { MODELS } from "../../lib/data"; 
 
 // --- TIPOS ---
@@ -171,11 +171,7 @@ export default function Marcas() {
       issuesText = "- Revisión técnica general";
     }
 
-    const message = `👋 Hola! Me gustaría cotizar el arreglo de un:
-📱 *${selectedBrand} ${activeModel.name}*
-
-🛠️ *Problemas detectados:*
-${issuesText}
+    const message = ` Hola! Me gustaría cotizar el arreglo de un: *${selectedBrand} ${activeModel.name}* *Problemas detectados:*${issuesText}
 
 ¿Me podrían dar un precio estimado? Gracias!`;
 

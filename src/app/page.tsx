@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import anime from "animejs";
 import PhoneShowcase from "../components/PhoneShowcase";
 import ServicesGrid from "../components/ServicesGrid";
+import QuickRepair from "../components/QuickRepair";
 import { MessageCircle, Activity, ArrowDownRight, Search, FileText, Wrench, ShieldCheck, MapPin } from "lucide-react";
 
-// --- NUEVO COMPONENTE: DESARMADOR ANIMADO CON ANIME.JS ---
+// --- Desarmador con ANIME.JS ---
 const AnimatedScrewdriver = () => {
   const screwdriverRef = useRef(null);
 
@@ -92,13 +93,13 @@ export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#dce0e6] dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 selection:bg-purple-500/30 transition-colors duration-500">
       
-      {/* --- EFECTO SPOTLIGHT (Sigue al ratón) --- */}
+      {/* --- EFECTO SPOTLIGHT (Sigue al ratón) ---
       <div
         className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden md:block"
         style={{
           background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(147, 51, 234, 0.07), transparent 80%)`,
         }}
-      />
+      /> */}
 
       {/* --- TEXTURA DE RUIDO (Grain/Cyber effect) --- */}
       <div className="pointer-events-none fixed inset-0 z-40 opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
@@ -129,7 +130,7 @@ export default function Home() {
 
       {/* --- HERO SECTION --- */}
       <section className="relative pt-40 pb-16 px-6 border-b border-zinc-300 dark:border-zinc-800 overflow-hidden transition-colors duration-500">
-        <div className="absolute inset-0 bg-grid-tech opacity-[0.4] pointer-events-none" />
+        {/* <div className="absolute inset-0 bg-grid-tech opacity-[0.4] pointer-events-none" /> */}
         
         {/* EL COMPONENTE ANIMADO QUE RUEDA AL FONDO */}
         <AnimatedScrewdriver />
@@ -154,20 +155,24 @@ export default function Home() {
             </motion.h1>
             
             <motion.div 
-              className="mt-10 flex flex-col sm:flex-row gap-6 sm:items-center relative z-20"
+              className="mt-10 flex flex-col sm:flex-row gap-6 sm:items-center justify-end w-[100%] relative z-20"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.6 }}
-            >
+              >
                 <p className="font-tech text-lg text-zinc-700 dark:text-zinc-400 max-w-md leading-relaxed border-l-2 border-purple-500 pl-6 transition-colors duration-500 backdrop-blur-sm bg-white/10 dark:bg-black/10 rounded-r-lg">
                   Reparacion de hardware y software de computadoras, tablets y smartphones.
                 </p>
-                <motion.div
-                  animate={{ y: [0, 10, 0] }}
-                  transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-                >
-                  <ArrowDownRight className="w-10 h-10 text-zinc-400 dark:text-zinc-600 hidden sm:block" />
-                </motion.div>
+            </motion.div>
+
+            {/* BUSCADOR DE REPARACIÓN RÁPIDA */}
+            <motion.div 
+              className="justify-end w-[175%]"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+            >
+              <QuickRepair />
             </motion.div>
           </div>
         </div>
