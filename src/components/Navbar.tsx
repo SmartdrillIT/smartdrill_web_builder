@@ -50,7 +50,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col justify-center">
               <span className="text-lg font-black tracking-tight text-zinc-900 dark:text-zinc-100 leading-none drop-shadow-sm">
-                TECH<span className="text-purple-600 dark:text-purple-400">FIX</span>
+                Telefonia<span className="text-purple-600 dark:text-purple-400">Popular</span>
               </span>
               <span className="text-[10px] font-medium text-zinc-600 dark:text-zinc-400 tracking-wider leading-none mt-0.5 uppercase">
                 Servicio Técnico

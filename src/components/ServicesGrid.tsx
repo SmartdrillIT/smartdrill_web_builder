@@ -9,7 +9,7 @@ interface ServiceItem {
   desc: string;
   icon: React.ElementType;
 }
-
+//JSON no constante para servicios 
 const SERVICES: ServiceItem[] = [
   { 
     title: "Reparación de celulares", 

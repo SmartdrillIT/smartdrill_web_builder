@@ -5,24 +5,24 @@ import anime from "animejs";
 import PhoneShowcase from "../components/PhoneShowcase";
 import ServicesGrid from "../components/ServicesGrid";
 import QuickRepair from "../components/QuickRepair";
-import { MessageCircle, Activity, ArrowDownRight, Search, FileText, Wrench, ShieldCheck, MapPin } from "lucide-react";
+import FrogBot from "../components/FrogBot"; // <-- IMPORTA TU NUEVO COMPONENTE AQUÍ
+import { MessageCircle, Activity, ArrowDownRight, MapPin } from "lucide-react";
 
 // --- Desarmador con ANIME.JS ---
 const AnimatedScrewdriver = () => {
   const screwdriverRef = useRef(null);
 
   useEffect(() => {
-    // Animación física con Anime.js
     anime({
       targets: screwdriverRef.current,
-      translateX: ['100vw', '15vw'], // Entra desde la derecha hasta quedar detrás del texto
-      translateY: ['-200px', '20px'], // Cae un poco
-      rotateZ: [1080, -25], // Rueda locamente (3 vueltas) y se detiene en un ángulo de -25 grados
-      rotateX: [720, 0], // Efecto de voltereta 3D en el aire
-      scale: [2.5, 1.2], // Viene desde "cerca" de la cámara hacia el fondo
-      opacity: [0, 0.6], // Queda sutilmente transparente para no opacar el título
+      translateX: ['100vw', '15vw'], 
+      translateY: ['-200px', '20px'], 
+      rotateZ: [1080, -25], 
+      rotateX: [720, 0], 
+      scale: [2.5, 1.2], 
+      opacity: [0, 0.6], 
       duration: 3000,
-      easing: 'easeOutElastic(1, 0.5)', // Efecto de rebote al frenar
+      easing: 'easeOutElastic(1, 0.5)', 
       delay: 400
     });
   }, []);
@@ -33,13 +33,12 @@ const AnimatedScrewdriver = () => {
       className="absolute top-1/2 left-0 z-10 pointer-events-none drop-shadow-2xl"
       style={{ perspective: '1000px', transformStyle: 'preserve-3d' }}
     >
-      {/* SVG de Alta Fidelidad con volumen 3D (Gradientes) */}
       <svg width="300" height="80" viewBox="0 0 400 100" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="handle-grad" x1="0" y1="35" x2="0" y2="65" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#4c1d95" /> {/* Sombra superior */}
-            <stop offset="30%" stopColor="#a855f7" /> {/* Brillo de luz */}
-            <stop offset="100%" stopColor="#2e1065" /> {/* Sombra inferior */}
+            <stop offset="0%" stopColor="#4c1d95" /> 
+            <stop offset="30%" stopColor="#a855f7" /> 
+            <stop offset="100%" stopColor="#2e1065" /> 
           </linearGradient>
           <linearGradient id="metal-grad" x1="0" y1="46" x2="0" y2="54" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#71717a" />
@@ -52,26 +51,15 @@ const AnimatedScrewdriver = () => {
             <stop offset="100%" stopColor="#09090b" />
           </linearGradient>
         </defs>
-
-        {/* Eje de metal */}
         <rect x="200" y="46" width="160" height="8" fill="url(#metal-grad)" rx="2" />
-        {/* Punta de precisión (Estrella/Pentalobe) */}
         <polygon points="360,46 385,48 395,50 385,52 360,54" fill="#27272a" />
-        
-        {/* Base metálica del mango */}
         <path d="M190 40 H205 V60 H190 Z" fill="url(#metal-grad)" />
-
-        {/* Mango principal del desarmador */}
         <path d="M40 35 H190 A 5 5 0 0 1 195 40 V 60 A 5 5 0 0 1 190 65 H40 A 15 15 0 0 1 25 50 A 15 15 0 0 1 40 35 Z" fill="url(#handle-grad)" />
-        
-        {/* Textura de agarre (Grips) */}
         <rect x="60" y="35" width="8" height="30" fill="url(#grip-grad)" opacity="0.8"/>
         <rect x="80" y="35" width="8" height="30" fill="url(#grip-grad)" opacity="0.8"/>
         <rect x="100" y="35" width="8" height="30" fill="url(#grip-grad)" opacity="0.8"/>
         <rect x="120" y="35" width="8" height="30" fill="url(#grip-grad)" opacity="0.8"/>
         <rect x="140" y="35" width="8" height="30" fill="url(#grip-grad)" opacity="0.8"/>
-        
-        {/* Tapa giratoria trasera */}
         <path d="M15 42 H25 V58 H15 A 8 8 0 0 1 7 50 A 8 8 0 0 1 15 42 Z" fill="url(#metal-grad)" />
       </svg>
     </div>
@@ -79,7 +67,6 @@ const AnimatedScrewdriver = () => {
 };
 
 export default function Home() {
-  // --- ESTADO PARA EL EFECTO SPOTLIGHT ---
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -93,18 +80,8 @@ export default function Home() {
   return (
     <main className="relative min-h-screen bg-[#dce0e6] dark:bg-[#050505] text-zinc-900 dark:text-zinc-100 selection:bg-purple-500/30 transition-colors duration-500">
       
-      {/* --- EFECTO SPOTLIGHT (Sigue al ratón) ---
-      <div
-        className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden md:block"
-        style={{
-          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(147, 51, 234, 0.07), transparent 80%)`,
-        }}
-      /> */}
-
-      {/* --- TEXTURA DE RUIDO (Grain/Cyber effect) --- */}
       <div className="pointer-events-none fixed inset-0 z-40 opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
 
-      {/* --- BOTÓN FLOTANTE WHATSAPP (Animado) --- */}
       <motion.a 
         href="https://wa.me/+5930987980898" 
         target="_blank" 
@@ -128,11 +105,7 @@ export default function Home() {
         </div>
       </motion.a>
 
-      {/* --- HERO SECTION --- */}
       <section className="relative pt-40 pb-16 px-6 border-b border-zinc-300 dark:border-zinc-800 overflow-hidden transition-colors duration-500">
-        {/* <div className="absolute inset-0 bg-grid-tech opacity-[0.4] pointer-events-none" /> */}
-        
-        {/* EL COMPONENTE ANIMADO QUE RUEDA AL FONDO */}
         <AnimatedScrewdriver />
 
         <div className="relative z-50 max-w-7xl mx-auto flex flex-col md:flex-row items-end justify-between gap-12">
@@ -143,14 +116,14 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              Servicio <br/>
+              Telefonia <br/>
               <motion.span 
                 className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-zinc-900 dark:to-zinc-200"
                 initial={{ opacity: 0, x: -30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
               >
-                Tecnico
+                Popular
               </motion.span>
             </motion.h1>
             
@@ -165,7 +138,6 @@ export default function Home() {
                 </p>
             </motion.div>
 
-            {/* BUSCADOR DE REPARACIÓN RÁPIDA */}
             <motion.div 
               className="justify-end w-[175%]"
               initial={{ opacity: 0, y: 20 }}
@@ -178,7 +150,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --- TICKER DE MARCAS --- */}
       <motion.div 
         className="w-full py-10 overflow-hidden relative transition-colors duration-500 z-40"
         initial={{ opacity: 0 }}
@@ -216,12 +187,10 @@ export default function Home() {
         <div className="absolute inset-y-0 right-0 w-24 md:w-48 bg-gradient-to-l from-[#dce0e6] dark:from-[#050505] to-transparent z-10 pointer-events-none transition-colors duration-500" />
       </motion.div>
 
-      {/* --- SHOWCASE 3D --- */}
       <div className="relative z-40">
         <PhoneShowcase />
       </div>
 
-      {/* --- SERVICIOS --- */}
       <div className="relative z-40 bg-[#dce0e6] dark:bg-[#050505] border-t border-zinc-300 dark:border-zinc-800 transition-colors duration-500">
         <div className="max-w-7xl mx-auto px-6 pt-24 pb-12 flex items-center justify-between">
              <motion.h2 
@@ -243,9 +212,6 @@ export default function Home() {
         </div>
       </div>
 
-      
-
-      {/* --- UBICACIÓN Y CONTACTO --- */}
       <section className="relative z-40 bg-[#dce0e6] dark:bg-[#050505] border-t border-zinc-300 dark:border-zinc-800 transition-colors duration-500 py-24">
         <div className="max-w-7xl mx-auto px-6">
             
@@ -263,8 +229,6 @@ export default function Home() {
              </motion.h2>
 
              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-                
-                {/* Info de Contacto */}
                 <motion.div 
                   className="flex flex-col justify-center space-y-8 p-8 border border-zinc-300 dark:border-zinc-800 rounded-2xl bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm shadow-lg"
                   initial={{ opacity: 0, y: 50 }}
@@ -302,7 +266,6 @@ export default function Home() {
                     </div>
                 </motion.div>
 
-                {/* Mapa con tus coordenadas exactas */}
                 <motion.div 
                   className="w-full h-[450px] lg:h-auto rounded-3xl overflow-hidden border border-zinc-300 dark:border-zinc-800 relative shadow-2xl group"
                   initial={{ opacity: 0, scale: 0.95 }}
@@ -321,13 +284,18 @@ export default function Home() {
                       className="grayscale-[0.2] dark:invert dark:grayscale-[0.8] dark:contrast-[1.2] transition-all duration-700 hover:grayscale-0 dark:hover:grayscale-[0.3]"
                     ></iframe>
                     
-                    {/* Overlay decorativo de la interfaz */}
                     <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-black/10 dark:ring-white/10 rounded-3xl z-20" />
                 </motion.div>
 
              </div>
         </div>
       </section>
+
+      {/* AQUÍ LLAMAS A TU NUEVO COMPONENTE CON LA RANA */}
+      {/* Ubicado en la esquina inferior derecha, encima del botón de WhatsApp */}
+      <div className="fixed bottom-28 right-6 z-[100]">
+        <FrogBot />
+      </div>
 
     </main>
   );
