@@ -12,7 +12,6 @@ export default function RepairModal({ activeModel, onClose, lang = "es" }: any) 
   const [selectedIssues, setSelectedIssues] = useState<string[]>([]);
   const [customIssue, setCustomIssue] = useState("");
   
-  // Corrección de acceso al diccionario para evitar el error de TypeScript
   const content = (dictionary as any)[lang].repairModal;
 
   const REPAIR_OPTIONS = [
@@ -49,7 +48,20 @@ export default function RepairModal({ activeModel, onClose, lang = "es" }: any) 
       .replace('{model}', `${activeModel.brand} ${activeModel.name}`)
       .replace('{issues}', issuesText);
 
+    // 1. Abrir WhatsApp
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+
+    // 2. Despachar evento para la Isla Dinámica del Navbar
+    const event = new CustomEvent('whatsappQuoteSent', {
+      detail: {
+        title: "¡Enviado correctamente!",
+        message: "Te responderemos lo más pronto posible. Gracias por comunicarte con SmartDrill."
+      }
+    });
+    window.dispatchEvent(event);
+
+    // 3. Cerrar el modal
+    onClose();
   };
 
   return (
@@ -65,22 +77,22 @@ export default function RepairModal({ activeModel, onClose, lang = "es" }: any) 
               <img src={activeModel.image} alt={activeModel.name} className="h-64 w-auto object-contain drop-shadow-2xl" />
               <div className="mt-8 text-center">
                 <h3 className="text-2xl font-black uppercase tracking-tight">{activeModel.name}</h3>
-                <p className="text-purple-600 font-bold text-xs uppercase">{activeModel.brand}</p>
+                <p className="text-blue-600 font-bold text-xs uppercase">{activeModel.brand}</p>
               </div>
             </div>
             <div className="flex-1 p-6 md:p-10 overflow-y-auto custom-scrollbar">
               <h4 className="text-xl font-black mb-6 uppercase">{content.title}</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                 {REPAIR_OPTIONS.map((opt) => (
-                  <button key={opt.id} onClick={() => toggleIssue(opt.id)} className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all ${selectedIssues.includes(opt.id) ? 'border-purple-600 bg-purple-50/50 dark:bg-purple-900/20' : 'border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/50'}`}>
-                    <div className={`p-2 rounded-xl ${selectedIssues.includes(opt.id) ? 'bg-purple-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}`}>
+                  <button key={opt.id} onClick={() => toggleIssue(opt.id)} className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all ${selectedIssues.includes(opt.id) ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-900/20' : 'border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/50'}`}>
+                    <div className={`p-2 rounded-xl ${selectedIssues.includes(opt.id) ? 'bg-blue-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500'}`}>
                       <opt.icon className="h-5 w-5" />
                     </div>
                     <span className="text-sm font-bold">{opt.label}</span>
                   </button>
                 ))}
               </div>
-              <textarea placeholder={content.placeholder} value={customIssue} onChange={(e) => setCustomIssue(e.target.value)} className="w-full min-h-[100px] rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-2 border-zinc-100 dark:border-zinc-800 p-4 text-sm mb-8 outline-none focus:border-purple-500" />
+              <textarea placeholder={content.placeholder} value={customIssue} onChange={(e) => setCustomIssue(e.target.value)} className="w-full min-h-[100px] rounded-2xl bg-zinc-50 dark:bg-zinc-900/50 border-2 border-zinc-100 dark:border-zinc-800 p-4 text-sm mb-8 outline-none focus:border-blue-500" />
               <button onClick={handleWhatsApp} className="w-full flex items-center justify-center gap-3 bg-zinc-900 dark:bg-white text-white dark:text-black py-5 rounded-[1.5rem] font-black uppercase tracking-widest transition-all active:scale-95">
                 <MessageCircle className="h-5 w-5" /> {content.cta} <ChevronRight className="h-5 w-5" />
               </button>

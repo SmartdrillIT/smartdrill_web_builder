@@ -15,9 +15,9 @@ export default function WhatsAppButton() {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
     >
-      <div className="absolute inset-0 rounded-full bg-purple-600 animate-ping opacity-20" />
-      <div className="relative bg-zinc-900 dark:bg-zinc-800 text-white p-3 pr-5 rounded-full shadow-2xl hover:bg-purple-700 transition-colors border border-zinc-700 dark:border-zinc-600 flex items-center gap-3">
-          <div className="bg-purple-500 p-2 rounded-full text-white shadow-lg shadow-purple-500/30">
+      <div className="absolute inset-0 rounded-full bg-orange-600 animate-ping opacity-20" />
+      <div className="relative bg-zinc-900 dark:bg-zinc-800 text-white p-3 pr-5 rounded-full shadow-2xl hover:bg-orange-700 transition-colors border border-zinc-700 dark:border-zinc-600 flex items-center gap-3">
+          <div className="bg-orange-500 p-2 rounded-full text-white shadow-lg shadow-orange-500/30">
               <MessageCircle className="w-5 h-5" />
           </div>
           <div className="flex flex-col">

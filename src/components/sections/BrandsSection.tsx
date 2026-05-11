@@ -3,12 +3,9 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import anime from "animejs";
-import { 
-  Search, ChevronRight, X, Check, MessageCircle, 
-  Smartphone, Battery, Plug, Camera, Speaker, 
-  Droplets, HelpCircle, ArrowLeft, PenLine
-} from "lucide-react";
+import { Search, ChevronRight, X, ArrowLeft } from "lucide-react";
 import { MODELS } from "../../lib/data"; 
+import RepairModal from "../ui/RepairModal"; // <-- IMPORTAMOS EL NUEVO COMPONENTE
 
 interface Model {
   name: string;
@@ -25,31 +22,7 @@ interface Brand {
   logoClass: string;
 }
 
-interface RepairOption {
-  id: string;
-  label: string;
-  icon: keyof typeof ICONS;
-}
-
-const ICONS = {
-  pantalla: Smartphone,
-  bateria: Battery,
-  puerto: Plug,
-  camara: Camera,
-  altavoz: Speaker,
-  mojado: Droplets,
-  otros: HelpCircle
-};
-
-const REPAIR_OPTIONS: RepairOption[] = [
-  { id: 'pantalla', label: 'Pantalla Quebrada', icon: 'pantalla' },
-  { id: 'bateria', label: 'Cambio de Batería', icon: 'bateria' },
-  { id: 'puerto', label: 'Pin de Carga', icon: 'puerto' },
-  { id: 'camara', label: 'Cámaras Dañadas', icon: 'camara' },
-  { id: 'altavoz', label: 'Altavoz / Audio', icon: 'altavoz' },
-  { id: 'mojado', label: 'Equipo Mojado', icon: 'mojado' },
-];
-
+// TUS MARCAS SE MANTIENEN INTACTAS
 const BRANDS_DATA: Brand[] = [
   { name: "Apple",     color: "ring-zinc-500",   hover: "hover:border-zinc-400 hover:shadow-zinc-500/20",   tint: "group-hover:bg-zinc-900/5 dark:group-hover:bg-white/10", logo: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg", logoClass: "dark:invert" },
   { name: "Samsung",   color: "ring-blue-500",   hover: "hover:border-blue-500 hover:shadow-blue-500/20",   tint: "group-hover:bg-blue-500/10",   logo: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg", logoClass: "" },
@@ -68,16 +41,13 @@ const BRANDS_DATA: Brand[] = [
   { name: "LG",        color: "ring-red-700",    hover: "hover:border-red-700 hover:shadow-red-700/20",     tint: "group-hover:bg-red-700/10",    logo: "/marcas/LG.png", logoClass: "" },
   { name: "Nokia",     color: "ring-blue-500",   hover: "hover:border-blue-500 hover:shadow-blue-500/20",   tint: "group-hover:bg-blue-500/10",   logo: "/marcas/NOKIA.png", logoClass: "" },
   { name: "HTC",       color: "ring-green-700",  hover: "hover:border-green-700 hover:shadow-green-700/20", tint: "group-hover:bg-green-700/10",  logo: "/marcas/HTC.png", logoClass: "" },
-  { name: "ASUS",      color: "ring-zinc-500",   hover: "hover:border-zinc-400 hover:shadow-zinc-500/20",   tint: "group-hover:bg-zinc-900/5 dark:group-hover:bg-white/10",   logo: "/marcas/ASUS.png", logoClass: "" },
+  { name: "Honor",     color: "ring-slate-500",  hover: "hover:border-slate-400 hover:shadow-slate-500/20", tint: "group-hover:bg-slate-900/5 dark:group-hover:bg-white/10", logo: "/Marcas/Honor.png", logoClass: "scale-125 md:scale-140 origin-center" },
 ];
 
-export default function BrandsSection() {
+export default function BrandsSectionPremium() {
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [activeModel, setActiveModel] = useState<Model | null>(null);
-  
-  const [selectedIssues, setSelectedIssues] = useState<string[]>([]);
-  const [customIssue, setCustomIssue] = useState<string>("");
 
   const brandsGridRef = useRef<HTMLDivElement>(null);
   const modelsListRef = useRef<HTMLDivElement>(null);
@@ -132,315 +102,153 @@ export default function BrandsSection() {
       }, {});
   }, [selectedBrand, search]);
 
-  const toggleIssue = (id: string) => {
-    setSelectedIssues(prev => 
-      prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
-    );
-  };
-
-  const handleWhatsApp = () => {
-    if (!activeModel) return;
-    const phone = "5930987980898"; 
-    
-    const issuesList = selectedIssues
-      .map(id => REPAIR_OPTIONS.find(opt => opt.id === id)?.label)
-      .filter(Boolean) as string[];
-
-    let issuesText = "";
-    if (issuesList.length > 0) {
-      issuesText += issuesList.map(issue => `- ${issue}`).join("\n");
-    }
-    
-    if (customIssue.trim() !== "") {
-      issuesText += issuesText ? `\n- Detalle adicional: ${customIssue.trim()}` : `- Detalle adicional: ${customIssue.trim()}`;
-    }
-
-    if (!issuesText) {
-      issuesText = "- Revisión técnica general";
-    }
-
-    const message = ` Hola! Me gustaría cotizar el arreglo de un: *${selectedBrand} ${activeModel.name}* *Problemas detectados:*${issuesText}
-
-¿Me podrían dar un precio estimado? Gracias!`;
-
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
-  };
-
   return (
-    <section className="mx-auto max-w-6xl px-4 md:px-6">
-      <AnimatePresence mode="wait">
+    <section className="bg-white dark:bg-[#0a0a0a] min-h-screen pt-24 md:pt-32 pb-16 px-6 transition-colors duration-500 font-sans selection:bg-blue-500/30">
+      <div className="max-w-7xl mx-auto">
+
+        {/* --- HEADER PRINCIPAL --- */}
+        <AnimatePresence mode="wait">
           {!selectedBrand && (
-              <motion.header 
-                  key="main-header"
-                  initial={{ opacity: 0, y: -20 }} 
-                  animate={{ opacity: 1, y: 0 }} 
-                  exit={{ opacity: 0, y: -20 }}
-                  className="mb-8 md:mb-12 text-center md:text-left"
-              >
-                  <h1 className="text-3xl font-black tracking-tight text-zinc-900 dark:text-white sm:text-4xl md:text-5xl">
-                      Marcas que <span className="text-blue-600">reparamos</span>
-                  </h1>
-                  <p className="mt-3 text-base text-zinc-600 dark:text-zinc-400 sm:text-lg">
-                      Selecciona tu marca para ver los modelos disponibles.
-                  </p>
-              </motion.header>
-          )}
-      </AnimatePresence>
-
-      <AnimatePresence mode="wait">
-        {!selectedBrand ? (
-          <motion.div
-            key="brands-grid"
-            exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-            ref={brandsGridRef}
-            className="grid grid-cols-2 gap-4 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
-          >
-            {BRANDS_DATA.map((brand) => (
-              <button
-                key={brand.name}
-                onClick={() => { setSelectedBrand(brand.name); setSearch(""); }}
-                className={`group relative flex aspect-square flex-col items-center justify-center rounded-[2rem] border bg-white p-4 transition-all duration-300 dark:bg-zinc-900/50 ${brand.hover} border-zinc-200 dark:border-zinc-800 hover:-translate-y-1 hover:shadow-xl`}
-              >
-                <div className={`absolute inset-0 rounded-[2rem] opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${brand.tint}`} />
-                <img 
-                  src={brand.logo} 
-                  alt={brand.name} 
-                  loading="lazy"
-                  className={`h-10 md:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-110 ${brand.logoClass}`} 
-                />
-                <span className="mt-4 text-[11px] md:text-xs font-black uppercase tracking-widest text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
-                  {brand.name}
-                </span>
-              </button>
-            ))}
-          </motion.div>
-        ) : (
-          <motion.div
-            key="models-list"
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="w-full"
-            ref={modelsListRef}
-          >
-            <div className="sticky top-4 z-30 mb-8 flex flex-col gap-4 rounded-[2rem] bg-white/80 p-4 shadow-xl shadow-zinc-200/50 backdrop-blur-2xl dark:bg-zinc-900/80 dark:shadow-black/50 md:flex-row md:items-center md:justify-between md:p-5 border border-zinc-100 dark:border-zinc-800/50 transition-all">
-              <div className="flex items-center gap-4">
-                <button 
-                  onClick={() => setSelectedBrand(null)}
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 transition-all hover:bg-blue-600 hover:text-white hover:shadow-lg hover:shadow-blue-500/30 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-blue-600"
-                  aria-label="Volver a marcas"
-                >
-                  <ArrowLeft className="h-5 w-5" />
-                </button>
-                
-                {currentBrandData && (
-                  <div className="hidden xs:flex h-12 w-12 items-center justify-center shrink-0">
-                    <img 
-                      src={currentBrandData.logo} 
-                      alt={selectedBrand} 
-                      className={`max-h-full max-w-full object-contain ${currentBrandData.logoClass}`} 
-                    />
-                  </div>
-                )}
-
-                <div>
-                  <h2 className="text-2xl font-black text-zinc-900 dark:text-white">
-                      {selectedBrand}
-                  </h2>
-                  <p className="text-sm text-zinc-500 dark:text-zinc-400 hidden sm:block">Encuentra tu modelo exacto</p>
-                </div>
-              </div>
-
-              <div className="relative w-full md:w-96">
-                <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
-                <input 
-                  type="text" 
-                  placeholder={`Buscar en ${selectedBrand}...`} 
-                  value={search} 
-                  onChange={(e) => setSearch(e.target.value)}
-                  autoFocus
-                  className="w-full rounded-2xl border-2 border-transparent bg-zinc-100 py-3.5 pl-12 pr-10 text-sm focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:bg-zinc-800 dark:text-white dark:focus:bg-zinc-900 transition-all font-medium"
-                />
-                {search && (
-                  <button 
-                      onClick={() => setSearch("")}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
-                  >
-                      <X className="h-4 w-4" />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="space-y-10 px-1">
-              {Object.keys(groupedModels).sort((a, b) => Number(b) - Number(a)).map((year) => (
-                <div key={year} className="mb-8">
-                  <div className="mb-5 flex items-center gap-4">
-                    <span className="rounded-xl bg-blue-100/50 px-4 py-1.5 text-sm font-black text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
-                      {year}
-                    </span>
-                    <div className="h-px flex-1 bg-gradient-to-r from-zinc-200 to-transparent dark:from-zinc-800" />
-                  </div>
-                  
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {groupedModels[Number(year)].map((model) => (
-                      <button
-                        key={model.name}
-                        onClick={() => { 
-                          setActiveModel(model); 
-                          setSelectedIssues([]); 
-                          setCustomIssue("");
-                        }}
-                        className="model-card-animate group flex items-center gap-4 rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-blue-500/10 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-blue-700 dark:hover:bg-zinc-900 text-left"
-                      >
-                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[1rem] bg-zinc-50 p-1.5 dark:bg-zinc-950 border border-zinc-100 dark:border-zinc-800 transition-transform group-hover:scale-105">
-                           <img src={model.image} alt={model.name} className="h-full w-full object-contain mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
-                        </div>
-                        
-                        <div className="flex-1 min-w-0">
-                           <span className="block text-base font-bold text-zinc-800 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate transition-colors">
-                             {model.name}
-                           </span>
-                           <span className="mt-0.5 flex items-center gap-1 text-xs font-medium text-zinc-400 group-hover:text-blue-500/80 transition-colors">
-                             Cotizar reparación <ChevronRight className="h-3 w-3" />
-                           </span>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              
-              {Object.keys(groupedModels).length === 0 && (
-                 <div className="py-24 text-center">
-                    <Search className="mx-auto h-12 w-12 text-zinc-300 mb-4 animate-pulse" />
-                    <p className="text-zinc-600 dark:text-zinc-300 font-bold text-lg">No encontramos "{search}"</p>
-                    <p className="text-zinc-400 mt-1">Intenta buscar otro modelo de {selectedBrand}</p>
-                 </div>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {activeModel && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-            <motion.div 
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} 
-              onClick={() => setActiveModel(null)} 
-              className="absolute inset-0 bg-zinc-900/60 backdrop-blur-md cursor-pointer" 
-            />
-            
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 30 }} 
-              animate={{ scale: 1, opacity: 1, y: 0 }} 
-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="relative flex flex-col md:flex-row w-full max-w-4xl overflow-hidden rounded-[2.5rem] bg-white shadow-2xl dark:bg-zinc-950 max-h-[90vh] md:max-h-[650px] z-50 border border-zinc-100 dark:border-zinc-800"
+            <motion.header 
+              key="main-header"
+              initial={{ opacity: 0, y: 20 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              exit={{ opacity: 0, y: -20, transition: { duration: 0.3 } }}
+              className="mb-20 text-center max-w-4xl mx-auto"
             >
-              <button 
-                onClick={() => setActiveModel(null)} 
-                className="absolute right-5 top-5 z-20 rounded-full bg-zinc-100/80 p-2.5 text-zinc-500 hover:bg-red-100 hover:text-red-600 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:bg-red-900/50 dark:hover:text-red-400 backdrop-blur-md transition-all hover:rotate-90"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              
+              <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-900 dark:text-white leading-[0.9]">
+                Todas las marcas. <br />
+                <span className="text-zinc-400 dark:text-zinc-600">Un solo estándar de calidad.</span>
+              </h1>
+            </motion.header>
+          )}
+        </AnimatePresence>
 
-              <div className="relative hidden md:flex w-full md:w-2/5 flex-col items-center justify-center bg-zinc-50 p-8 dark:bg-zinc-900/50 overflow-hidden border-r border-zinc-100 dark:border-zinc-800">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-100/40 via-transparent to-transparent dark:from-blue-900/20" />
-                <div className="relative z-10 text-center w-full">
-                  <motion.img 
-                      initial={{ y: 20, scale: 0.9, opacity: 0 }} 
-                      animate={{ y: 0, scale: 1, opacity: 1 }} 
-                      transition={{ delay: 0.1, type: "spring" }}
-                      src={activeModel.image} alt={activeModel.name} 
-                      className="h-64 w-auto object-contain drop-shadow-2xl mx-auto" 
+        <AnimatePresence mode="wait">
+          {!selectedBrand ? (
+            <motion.div
+              key="brands-grid"
+              exit={{ opacity: 0, y: 20, transition: { duration: 0.3 } }}
+              ref={brandsGridRef}
+              className="grid grid-cols-2 xs:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"
+            >
+              {BRANDS_DATA.map((brand) => (
+                <button
+                  key={brand.name}
+                  onClick={() => { setSelectedBrand(brand.name); setSearch(""); }}
+                  className="group relative flex aspect-square flex-col items-center justify-center rounded-[2rem] bg-zinc-50 dark:bg-[#161616] border border-zinc-200/50 dark:border-zinc-800/50 hover:border-blue-500/30 hover:bg-white dark:hover:bg-[#1c1c1e] transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-500/10"
+                >
+                  <img 
+                    src={brand.logo} 
+                    alt={brand.name} 
+                    loading="lazy"
+                    className={`h-12 w-auto object-contain transition-all duration-500 group-hover:scale-110 ${brand.logoClass}`} 
                   />
+                  <span className="absolute bottom-6 text-xs font-bold uppercase tracking-widest text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                    {brand.name}
+                  </span>
+                </button>
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="models-list"
+              initial={{ opacity: 0, y: 20 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              exit={{ opacity: 0, y: -20 }}
+              className="w-full relative"
+              ref={modelsListRef}
+            >
+              <div className="sticky top-[80px] z-40 w-full mb-12 border-b border-zinc-200/50 dark:border-zinc-800/50 bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-2xl py-4 flex flex-col sm:flex-row items-center justify-between gap-4 transition-all -mt-8 px-2 md:px-0">
+                
+                <div className="flex items-center gap-4 w-full sm:w-auto">
+                  <button 
+                    onClick={() => setSelectedBrand(null)}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+                  >
+                    <ArrowLeft className="h-5 w-5" />
+                  </button>
                   
-                  <div className="mt-8">
-                      <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-black uppercase tracking-widest text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 mb-3">
-                          {selectedBrand}
+                  {currentBrandData && (
+                    <div className="flex items-center gap-3">
+                      <img 
+                        src={currentBrandData.logo} 
+                        alt={selectedBrand} 
+                        className={`h-6 w-auto object-contain ${currentBrandData.logoClass}`} 
+                      />
+                      <span className="text-xl font-bold text-zinc-900 dark:text-white hidden md:block">
+                        Modelos Disponibles
                       </span>
-                      <h3 className="text-3xl font-black text-zinc-900 dark:text-white leading-tight">
-                          {activeModel.name}
-                      </h3>
-                  </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="relative w-full sm:w-[350px]">
+                  <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                  <input 
+                    type="text" 
+                    placeholder="Buscar tu dispositivo..." 
+                    value={search} 
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full rounded-full bg-zinc-100 dark:bg-zinc-900 py-2.5 pl-11 pr-10 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all font-medium border border-transparent dark:border-zinc-800"
+                  />
+                  {search && (
+                    <button 
+                      onClick={() => setSearch("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-full text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
                 </div>
               </div>
 
-              <div className="md:hidden flex items-center gap-4 p-5 pb-4 border-b border-zinc-100 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
-                  <div className="h-16 w-16 bg-zinc-50 rounded-2xl p-2 flex items-center justify-center border border-zinc-200/50 dark:bg-zinc-800 dark:border-zinc-700">
-                       <img src={activeModel.image} alt={activeModel.name} className="max-h-full max-w-full object-contain" />
-                  </div>
-                  <div>
-                      <span className="block text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1">
-                          {selectedBrand}
-                      </span>
-                      <h3 className="text-xl font-black text-zinc-900 dark:text-white leading-tight pr-10">{activeModel.name}</h3>
-                  </div>
-              </div>
-
-              <div className="flex flex-1 flex-col bg-white dark:bg-zinc-950 overflow-hidden">
-                <div className="flex-1 overflow-y-auto p-5 md:p-8 custom-scrollbar">
-                  <h4 className="text-sm font-black uppercase tracking-widest text-zinc-800 dark:text-zinc-200 mb-5 flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4 text-blue-500" /> Selecciona las fallas:
-                  </h4>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                    {REPAIR_OPTIONS.map((opt) => {
-                      const Icon = ICONS[opt.icon];
-                      const isSelected = selectedIssues.includes(opt.id);
-                      return (
+              <div className="space-y-16 max-w-5xl mx-auto">
+                {Object.keys(groupedModels).sort((a, b) => Number(b) - Number(a)).map((year) => (
+                  <div key={year}>
+                    <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6 pl-2">
+                      Lanzamientos {year}
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {groupedModels[Number(year)].map((model) => (
                         <button
-                          key={opt.id}
-                          onClick={() => toggleIssue(opt.id)}
-                          className={`group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-200 ${
-                            isSelected 
-                              ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 dark:border-blue-500 ring-1 ring-blue-500 shadow-md shadow-blue-500/10' 
-                              : 'border-zinc-200 hover:border-blue-300 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900'
-                          }`}
+                          key={model.name}
+                          onClick={() => setActiveModel(model)}
+                          className="model-card-animate group flex items-center gap-5 rounded-3xl bg-zinc-50 dark:bg-[#161616] p-4 border border-zinc-200/50 dark:border-zinc-800/50 hover:bg-white dark:hover:bg-[#1c1c1e] hover:border-blue-500/30 hover:shadow-xl transition-all duration-300 text-left"
                         >
-                          <div className={`p-2 rounded-xl transition-colors ${isSelected ? 'bg-blue-500 dark:bg-blue-600' : 'bg-zinc-100 dark:bg-zinc-800 group-hover:bg-white dark:group-hover:bg-zinc-700'}`}>
-                              <Icon className={`h-4 w-4 ${isSelected ? 'text-white' : 'text-zinc-500 group-hover:text-zinc-700 dark:group-hover:text-zinc-300'}`} />
+                          <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-white dark:bg-black p-2 border border-zinc-100 dark:border-zinc-800">
+                             <img src={model.image} alt={model.name} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110" loading="lazy" />
                           </div>
-                          <span className={`flex-1 text-sm font-bold ${isSelected ? 'text-blue-900 dark:text-blue-100' : 'text-zinc-600 dark:text-zinc-400'}`}>
-                              {opt.label}
-                          </span>
-                          <div className={`h-5 w-5 rounded-full border-2 flex items-center justify-center transition-colors ${isSelected ? 'border-blue-500 bg-blue-500' : 'border-zinc-300 dark:border-zinc-700'}`}>
-                              {isSelected && <Check className="h-3 w-3 text-white" />}
+                          
+                          <div className="flex-1">
+                             <span className="block text-lg font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                               {model.name}
+                             </span>
+                             <span className="mt-1 flex items-center gap-1 text-sm font-medium text-zinc-500">
+                               Diagnóstico <ChevronRight className="h-4 w-4" />
+                             </span>
                           </div>
                         </button>
-                      );
-                    })}
+                      ))}
+                    </div>
                   </div>
-
-                  <div className="pt-5 border-t border-zinc-100 dark:border-zinc-800/50">
-                    <label htmlFor="custom-issue" className="text-sm font-bold text-zinc-800 dark:text-zinc-200 mb-3 flex items-center gap-2">
-                      <PenLine className="w-4 h-4 text-zinc-400" /> ¿Otro problema no listado?
-                    </label>
-                    <textarea
-                      id="custom-issue"
-                      value={customIssue}
-                      onChange={(e) => setCustomIssue(e.target.value)}
-                      placeholder="Ej: La pantalla parpadea, el táctil a veces no responde, no enciende..."
-                      className="w-full rounded-2xl border-2 border-zinc-200 bg-zinc-50/50 p-4 text-sm focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-white dark:focus:bg-zinc-900 transition-all resize-none h-24 placeholder:text-zinc-400"
-                    />
-                  </div>
-
-                </div>
-
-                <div className="border-t border-zinc-100 bg-white p-5 md:px-8 md:py-6 dark:border-zinc-800 dark:bg-zinc-950">
-                  <button
-                    onClick={handleWhatsApp}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] py-4 font-black tracking-wide text-white shadow-xl shadow-green-600/20 transition-all active:scale-[0.98] hover:bg-[#20bd5a] hover:shadow-green-500/30 hover:-translate-y-0.5"
-                  >
-                    <MessageCircle className="h-5 w-5 fill-white" />
-                    COTIZAR POR WHATSAPP
-                  </button>
-                </div>
+                ))}
               </div>
             </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+        
+        {/* --- MODAL DE COTIZACIÓN MODULARIZADO LLAMADO RepairModal--- */}
+        <RepairModal 
+          isOpen={!!activeModel} 
+          onClose={() => setActiveModel(null)} 
+          selectedBrand={selectedBrand} 
+          activeModel={activeModel} 
+        />
+
+      </div>
     </section>
   );
 }

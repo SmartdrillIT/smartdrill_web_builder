@@ -47,7 +47,7 @@ export default function QuickRepair() {
       <div className="relative group">
         <div className={`
           relative flex items-center bg-white dark:bg-zinc-900 border-2 transition-all duration-300 rounded-xl md:rounded-2xl overflow-hidden shadow-xl md:shadow-2xl
-          ${isFocused ? 'border-purple-500 ring-4 ring-purple-500/10' : 'border-zinc-200 dark:border-zinc-800'}
+          ${isFocused ? 'border-blue-500 ring-4 ring-blue-500/10' : 'border-zinc-200 dark:border-zinc-800'}
         `}>
           <div className="pl-4 md:pl-6 text-zinc-400">
             <Search className="w-5 h-5 md:w-6 md:h-6" />
@@ -90,14 +90,14 @@ export default function QuickRepair() {
                       <img src={model.image} alt={model.name} className="max-w-full max-h-full object-contain" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="block font-bold text-zinc-900 dark:text-white group-hover:text-purple-600 truncate">
+                      <span className="block font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 truncate">
                         {model.name}
                       </span>
                       <span className="text-xs text-zinc-500 uppercase tracking-wider font-bold">
                         {model.brand} • {model.year}
                       </span>
                     </div>
-                    <ChevronRight className="w-4 h-4 md:w-5 md:h-5 text-zinc-300 group-hover:text-purple-500 shrink-0" />
+                    <ChevronRight className="w-4 h-4 md:w-5 md:h-5 text-zinc-300 group-hover:text-blue-500 shrink-0" />
                   </button>
                 ))}
               </div>

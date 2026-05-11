@@ -37,14 +37,14 @@ export default function DistributorLogin() {
     <div className="min-h-screen bg-[#e4e4e7] dark:bg-[#050505] flex items-center justify-center p-4 relative overflow-hidden">
       
       {/* Fondo Decorativo */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-600/20 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-orange-600/20 blur-[120px] rounded-full pointer-events-none" />
       
       <div className="w-full max-w-md bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 shadow-2xl relative z-10">
-        <div className="h-1 w-full bg-gradient-to-r from-purple-600 via-purple-400 to-zinc-900" />
+        <div className="h-1 w-full bg-gradient-to-r from-orange-600 via-orange-400 to-zinc-900" />
         
         <div className="p-8">
           <div className="flex justify-center mb-6">
-             <div className="h-12 w-12 bg-zinc-900 text-purple-500 flex items-center justify-center border border-zinc-700">
+             <div className="h-12 w-12 bg-zinc-900 text-orange-500 flex items-center justify-center border border-zinc-700">
                 <Cpu size={24} />
              </div>
           </div>
@@ -64,7 +64,7 @@ export default function DistributorLogin() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="group relative">
-              <div className="absolute left-3 top-3 text-zinc-400 group-focus-within:text-purple-500 transition-colors">
+              <div className="absolute left-3 top-3 text-zinc-400 group-focus-within:text-orange-500 transition-colors">
                 <User size={18} />
               </div>
               <input 
@@ -73,12 +73,12 @@ export default function DistributorLogin() {
                 placeholder="USERNAME / ID"
                 value={formData.username}
                 onChange={(e) => setFormData({...formData, username: e.target.value})}
-                className="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-purple-500 text-zinc-900 dark:text-zinc-100 transition-all"
+                className="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-orange-500 text-zinc-900 dark:text-zinc-100 transition-all"
               />
             </div>
 
             <div className="group relative">
-              <div className="absolute left-3 top-3 text-zinc-400 group-focus-within:text-purple-500 transition-colors">
+              <div className="absolute left-3 top-3 text-zinc-400 group-focus-within:text-orange-500 transition-colors">
                 <Lock size={18} />
               </div>
               <input 
@@ -87,13 +87,13 @@ export default function DistributorLogin() {
                 placeholder="PASSWORD"
                 value={formData.password}
                 onChange={(e) => setFormData({...formData, password: e.target.value})}
-                className="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-purple-500 text-zinc-900 dark:text-zinc-100 transition-all"
+                className="w-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 py-3 pl-10 pr-4 text-sm focus:outline-none focus:border-orange-500 text-zinc-900 dark:text-zinc-100 transition-all"
               />
             </div>
 
             <button 
               disabled={loading}
-              className="w-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 py-3 font-bold hover:bg-purple-600 hover:text-white transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
+              className="w-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 py-3 font-bold hover:bg-orange-600 hover:text-white transition-all flex items-center justify-center gap-2 group disabled:opacity-50"
             >
               {loading ? <Loader2 className="animate-spin" size={18} /> : (
                 <>
@@ -105,7 +105,7 @@ export default function DistributorLogin() {
           </form>
 
           <div className="mt-6 text-center border-t border-zinc-200 dark:border-zinc-800 pt-4">
-            <Link href="/distribuidores/registro" className="text-xs text-zinc-500 hover:text-purple-500 transition-colors">
+            <Link href="/distribuidores/registro" className="text-xs text-zinc-500 hover:text-orange-500 transition-colors">
               NO ACCOUNT? REQUEST ACCESS // REGISTRO
             </Link>
           </div>

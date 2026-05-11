@@ -8,7 +8,7 @@ export default function AnimatedScrewdriver() {
   useEffect(() => {
     anime({
       targets: screwdriverRef.current,
-      translateX: ['100vw', '15vw'], 
+      translateX: ['100vw', '50vw'], 
       translateY: ['-200px', '20px'], 
       rotateZ: [1080, -25], 
       rotateX: [720, 0], 

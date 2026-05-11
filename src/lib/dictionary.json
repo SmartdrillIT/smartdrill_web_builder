@@ -1,8 +1,8 @@
 {
   "es": {
     "navbar": {
-      "brand": "Telefonia",
-      "brandHighlight": "Popular",
+      "brand": "Smart",
+      "brandHighlight": "Drill",
       "tagline": "Servicio Técnico",
       "links": {
         "services": "Servicios",
@@ -16,8 +16,8 @@
       }
     },
     "hero": {
-      "title": "Telefonia",
-      "highlight": "Popular",
+      "title": "Smart",
+      "highlight": "Drill",
       "description": "Reparación de hardware y software de computadoras, tablets y smartphones."
     },
     "repairModal": {
@@ -86,13 +86,13 @@
       "cta": "Cómo llegar"
     },
     "footer": {
-      "brand": "TechFix",
+      "brand": "Smart Drill",
       "about": "Especialistas en reanimar tu tecnología. Calidad, rapidez y garantía en cada reparación de celulares y computadoras.",
       "navTitle": "Navegación",
       "contactTitle": "Contacto",
       "address": "Av. Principal 123, Ciudad",
-      "phone": "+123 456 7890",
-      "copyright": "© {year} TechFix Servicio Técnico. Todos los derechos reservados.",
+      "phone": "+593 0987980898",
+      "copyright": "© {year} Smart Drill Servicio Técnico. Todos los derechos reservados.",
       "links": {
         "privacy": "Privacidad",
         "terms": "Términos"
@@ -102,7 +102,7 @@
   "en": {
     "navbar": {
       "brand": "Telephony",
-      "brandHighlight": "Popular",
+      "brandHighlight": "Drill",
       "tagline": "Technical Service",
       "links": {
         "services": "Services",
@@ -117,7 +117,7 @@
     },
     "hero": {
       "title": "Telephony",
-      "highlight": "Popular",
+      "highlight": "Drill",
       "description": "Hardware and software repair for computers, tablets, and smartphones."
     },
     "repairModal": {
@@ -186,13 +186,13 @@
       "cta": "Get Directions"
     },
     "footer": {
-      "brand": "TechFix",
+      "brand": "Smart Drill",
       "about": "Specialists in reviving your technology. Quality, speed, and warranty in every cell phone and computer repair.",
       "navTitle": "Navigation",
       "contactTitle": "Contact",
       "address": "123 Main Ave, City",
-      "phone": "+123 456 7890",
-      "copyright": "© {year} TechFix Technical Service. All rights reserved.",
+      "phone": "+593 0987980898",
+      "copyright": "© {year} Smart Drill Technical Service. All rights reserved.",
       "links": {
         "privacy": "Privacy",
         "terms": "Terms"

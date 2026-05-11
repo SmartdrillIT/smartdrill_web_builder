@@ -7,14 +7,14 @@ export default function PhoneModel({ isDestroyed, p }: { isDestroyed: boolean; p
   return (
     <div className="phone-pivot w-full h-full relative preserve-3d">
       {/* Glow central */}
-      <div className="core-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-purple-500/20 blur-[clamp(30px,10vw,100px)] rounded-full pointer-events-none opacity-0 preserve-3d" />
+      <div className="core-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-blue-500/20 blur-[clamp(30px,10vw,100px)] rounded-full pointer-events-none opacity-0 preserve-3d" />
 
       {/* Capa trasera */}
       <div className="layer-back absolute inset-0 w-full h-full preserve-3d rounded-[clamp(1.5rem,8vw,3rem)] bg-gradient-to-br from-zinc-800 to-black border-[0.5px] border-zinc-700 shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden">
         <div className="absolute inset-0 bg-white/5 backdrop-blur-2xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(4rem,20vw,7rem)] h-[clamp(4rem,20vw,7rem)] rounded-full border-[clamp(3px,1vw,8px)] border-zinc-700/80 bg-black/40 flex items-center justify-center shadow-inner">
-          <div className="w-[clamp(2.5rem,12vw,4rem)] h-[clamp(2.5rem,12vw,4rem)] rounded-full border-4 border-dashed border-purple-500/50 flex items-center justify-center animate-[spin_10s_linear_infinite]">
-            <Zap className="text-purple-400 w-[clamp(1rem,4vw,1.5rem)] h-[clamp(1rem,4vw,1.5rem)]" />
+          <div className="w-[clamp(2.5rem,12vw,4rem)] h-[clamp(2.5rem,12vw,4rem)] rounded-full border-4 border-dashed border-blue-500/50 flex items-center justify-center animate-[spin_10s_linear_infinite]">
+            <Zap className="text-blue-400 w-[clamp(1rem,4vw,1.5rem)] h-[clamp(1rem,4vw,1.5rem)]" />
           </div>
         </div>
       </div>
