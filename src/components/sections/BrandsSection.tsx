@@ -22,14 +22,14 @@ interface Brand {
   logoClass: string;
 }
 
-// TUS MARCAS SE MANTIENEN INTACTAS
+
 const BRANDS_DATA: Brand[] = [
-  { name: "Apple",     color: "ring-zinc-500",   hover: "hover:border-zinc-400 hover:shadow-zinc-500/20",   tint: "group-hover:bg-zinc-900/5 dark:group-hover:bg-white/10", logo: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg", logoClass: "dark:invert" },
-  { name: "Samsung",   color: "ring-blue-500",   hover: "hover:border-blue-500 hover:shadow-blue-500/20",   tint: "group-hover:bg-blue-500/10",   logo: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg", logoClass: "" },
-  { name: "Huawei",    color: "ring-red-500",    hover: "hover:border-red-500 hover:shadow-red-500/20",     tint: "group-hover:bg-red-500/10",    logo: "/marcas/Huawei.jpg", logoClass: "" },
-  { name: "Xiaomi",    color: "ring-orange-500", hover: "hover:border-orange-500 hover:shadow-orange-500/20", tint: "group-hover:bg-orange-500/10", logo: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Xiaomi_logo_%282021-%29.svg", logoClass: "" },
-  { name: "Tecno",     color: "ring-blue-400",   hover: "hover:border-blue-400 hover:shadow-blue-400/20",   tint: "group-hover:bg-blue-400/10",   logo: "/marcas/Tecno Spark.jpg", logoClass: "" },
-  { name: "Infinix",   color: "ring-green-500",  hover: "hover:border-green-500 hover:shadow-green-500/20", tint: "group-hover:bg-green-500/10",  logo: "/marcas/Infinix.jpg", logoClass: "" },
+  { name: "Apple",     color: "ring-zinc-500",   hover: "hover:border-zinc-400 hover:shadow-zinc-500/20",   tint: "group-hover:bg-zinc-900/5 dark:group-hover:bg-white/10", logo: "/marcas/Apple.png", logoClass: "dark:invert" },
+  { name: "Samsung",   color: "ring-blue-500",   hover: "hover:border-blue-500 hover:shadow-blue-500/20",   tint: "group-hover:bg-blue-500/10",   logo: "/marcas/Samsung.png", logoClass: "" },
+  { name: "Huawei",    color: "ring-red-500",    hover: "hover:border-red-500 hover:shadow-red-500/20",     tint: "group-hover:bg-red-500/10",    logo: "/marcas/Huawei.png", logoClass: "" },
+  { name: "Xiaomi",    color: "ring-orange-500", hover: "hover:border-orange-500 hover:shadow-orange-500/20", tint: "group-hover:bg-orange-500/10", logo: "/marcas/Xiaomi.png", logoClass: "" },
+  { name: "Tecno",     color: "ring-blue-400",   hover: "hover:border-blue-400 hover:shadow-blue-400/20",   tint: "group-hover:bg-blue-400/10",   logo: "/marcas/Tecno Spark.png", logoClass: "" },
+  { name: "Infinix",   color: "ring-green-500",  hover: "hover:border-green-500 hover:shadow-green-500/20", tint: "group-hover:bg-green-500/10",  logo: "/marcas/Infinix.png", logoClass: "" },
   { name: "ZTE",       color: "ring-blue-600",   hover: "hover:border-blue-600 hover:shadow-blue-600/20",   tint: "group-hover:bg-blue-600/10",   logo: "/marcas/ZTE.png", logoClass: "" },
   { name: "OPPO",      color: "ring-green-600",  hover: "hover:border-green-600 hover:shadow-green-600/20", tint: "group-hover:bg-green-600/10",  logo: "/marcas/OPPO.png", logoClass: "" },
   { name: "Realme",    color: "ring-yellow-500", hover: "hover:border-yellow-500 hover:shadow-yellow-500/20", tint: "group-hover:bg-yellow-500/10", logo: "/marcas/REALME.png", logoClass: "" },
@@ -41,7 +41,7 @@ const BRANDS_DATA: Brand[] = [
   { name: "LG",        color: "ring-red-700",    hover: "hover:border-red-700 hover:shadow-red-700/20",     tint: "group-hover:bg-red-700/10",    logo: "/marcas/LG.png", logoClass: "" },
   { name: "Nokia",     color: "ring-blue-500",   hover: "hover:border-blue-500 hover:shadow-blue-500/20",   tint: "group-hover:bg-blue-500/10",   logo: "/marcas/NOKIA.png", logoClass: "" },
   { name: "HTC",       color: "ring-green-700",  hover: "hover:border-green-700 hover:shadow-green-700/20", tint: "group-hover:bg-green-700/10",  logo: "/marcas/HTC.png", logoClass: "" },
-  { name: "Honor",     color: "ring-slate-500",  hover: "hover:border-slate-400 hover:shadow-slate-500/20", tint: "group-hover:bg-slate-900/5 dark:group-hover:bg-white/10", logo: "/Marcas/Honor.png", logoClass: "scale-125 md:scale-140 origin-center" },
+  { name: "Honor",     color: "ring-slate-500",  hover: "hover:border-slate-400 hover:shadow-slate-500/20", tint: "group-hover:bg-slate-900/5 dark:group-hover:bg-white/10", logo: "/marcas/Honor.png", logoClass: "scale-125 md:scale-140 origin-center" },
 ];
 
 export default function BrandsSectionPremium() {
