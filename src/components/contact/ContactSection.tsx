@@ -106,7 +106,7 @@ export default function ContactSectionPremium() {
             {content.titleA} <br className="hidden md:block" />
             {content.titleB}
           </h1>
-          <p className="text-xl text-zinc-500 dark:text-zinc-400 font-medium">
+          <p className="text-xl text-zinc-600 dark:text-zinc-400 font-medium">
             {content.desc}
           </p>
         </div>
@@ -122,7 +122,7 @@ export default function ContactSectionPremium() {
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-105 ${m.bgIcon} ${m.color}`}>
                   {m.icon}
                 </div>
-                <h3 className="text-xl font-bold tracking-tight mb-2 text-zinc-900 dark:text-white">{m.title}</h3>
+                <h2 className="text-xl font-bold tracking-tight mb-2 text-zinc-900 dark:text-white">{m.title}</h2>
                 <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-8">{m.desc}</p>
               </div>
               
@@ -200,9 +200,9 @@ export default function ContactSectionPremium() {
                 <div className="w-12 h-12 bg-zinc-900 rounded-2xl flex items-center justify-center mb-6 text-white">
                   <Clock size="1.5rem" />
                 </div>
-                <h4 className="text-3xl font-bold tracking-tight mb-4 leading-none">
+                <h3 className="text-3xl font-bold tracking-tight mb-4 leading-none">
                   Horario de <br/>Atención.
-                </h4>
+                </h3>
                 <div className="mb-8">
                   <OpenStatusBadge className="bg-zinc-100 dark:bg-[#222] border-transparent" />
                 </div>

@@ -4,7 +4,6 @@
  */
 import { API_URL } from "@/lib/config";
 import { ApiError } from "@/types/api";
-import { clearSession, getToken } from "./token.service";
 
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
@@ -18,9 +17,6 @@ function buildHeaders(custom?: Record<string, string>): Headers {
   const headers = new Headers();
   headers.append("Accept", "application/json");
 
-  const token = getToken();
-  if (token) headers.append("Authorization", `Bearer ${token}`);
-
   if (custom) {
     for (const [key, value] of Object.entries(custom)) {
       if (value !== undefined) headers.append(key, value);
@@ -29,7 +25,7 @@ function buildHeaders(custom?: Record<string, string>): Headers {
   return headers;
 }
 
-/** Petición base tipada. En 401 limpia la sesión y redirige al login. */
+/** Petición base tipada. */
 export async function apiRequest<T>(
   endpoint: string,
   options: ApiRequestOptions = {}
@@ -64,11 +60,6 @@ export async function apiRequest<T>(
       message?: string;
       errors?: Record<string, string[]>;
     };
-
-    if (response.status === 401 && typeof window !== "undefined") {
-      clearSession();
-      window.location.href = "/distribuidores/login";
-    }
 
     const error = new ApiError(
       errorData.message ?? `Error ${response.status}`

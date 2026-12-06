@@ -46,9 +46,9 @@ export default function InfoLabel({ className, align, icon, title, subtitle, tec
             </div>
 
             <div className="flex flex-col pr-2">
-               <h4 className="text-[0.8125rem] font-bold text-zinc-900 dark:text-white tracking-tight leading-none mb-1">
+               <h3 className="text-[0.8125rem] font-bold text-zinc-900 dark:text-white tracking-tight leading-none mb-1">
                 {title}
-               </h4>
+               </h3>
                <p className="text-[0.75rem] font-medium text-zinc-500 dark:text-zinc-400 leading-snug mb-2 max-w-[10rem]">
                 {subtitle}
                </p>

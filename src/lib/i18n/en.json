@@ -33,6 +33,56 @@
     "name": "SmartDrill",
     "role": "your virtual technician"
   },
+  "hands": {
+    "title": "In expert hands",
+    "desc": "We don't guess, we analyze. Backed by 20+ years of customer service experience.",
+    "cta": "Quote my repair",
+    "pillars": [
+      {
+        "title": "Proven trust",
+        "desc": "Over 20 years of customer service experience back every device we receive."
+      },
+      {
+        "title": "Technical audit",
+        "desc": "Deep component-level review: boards, micro soldering and peripherals for a real diagnosis."
+      },
+      {
+        "title": "Clarity and estimate",
+        "desc": "We give you the diagnosis and the exact price; you have the final word before we touch your device."
+      }
+    ]
+  },
+  "handsRepair": {
+    "title": "What we do at the shop",
+    "desc": "Hardware and software repair every day, for every brand. Most fixes are ready the same day.",
+    "items": [
+      {
+        "title": "Screens and digitizers",
+        "desc": "Original high-fidelity displays, installed and calibrated."
+      },
+      {
+        "title": "Batteries and charging ports",
+        "desc": "Like-new battery life and stable charging, guaranteed."
+      },
+      {
+        "title": "Micro soldering and boards",
+        "desc": "Board-level repair with surgical precision."
+      },
+      {
+        "title": "Unlocks and Google accounts",
+        "desc": "Accounts and locks resolved securely."
+      }
+    ]
+  },
+  "handsTrust": {
+    "title": "Deep diagnosis and exact pricing",
+    "desc": "We analyze your device at component level to find the real root of the failure. We tell you the exact repair price before touching it: no surprises, no hidden costs.",
+    "cta": "Request my diagnosis",
+    "stats": [
+      { "value": "Free", "label": "Initial diagnosis" },
+      { "value": "Exact", "label": "Upfront price" }
+    ]
+  },
   "repairModal": {
     "title": "What's wrong with your device?",
     "options": {
@@ -215,29 +265,5 @@
   "navMobile": {
     "home": "HOME",
     "swipe": "Swipe"
-  },
-  "authLogin": {
-    "title": "ACCESS_PORTAL",
-    "subtitle": "DISTRIBUTOR AUTHORIZATION REQUIRED",
-    "footer": "NO ACCOUNT? REQUEST ACCESS // REGISTRO",
-    "userPh": "USERNAME / ID",
-    "passPh": "PASSWORD",
-    "submit": "INITIATE SESSION",
-    "badCreds": "Invalid credentials"
-  },
-  "authRegistro": {
-    "title": "NEW_DISTRIBUTOR",
-    "subtitle": "CREATE YOUR ACCESS CREDENTIALS",
-    "footer": "Already authorized? Log in here",
-    "namePh": "FULL NAME",
-    "userPh": "USERNAME",
-    "phonePh": "PHONE",
-    "emailPh": "EMAIL ADDRESS",
-    "passPh": "PASSWORD",
-    "passPh2": "CONFIRM PASSWORD",
-    "submit": "CREATE ACCOUNT",
-    "badCreds": "Invalid credentials",
-    "mismatch": "Passwords do not match",
-    "errorCreate": "Error creating the account. Try again."
   }
 }

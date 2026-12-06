@@ -19,13 +19,6 @@ export default function PhoneShowcase() {
   useEffect(() => {
     if (!sectionRef.current || !contentRef.current) return;
 
-    // 2. ANIMACIÓN DE ENTRADA (Fade in)
-    gsap.to(contentRef.current, { 
-      opacity: 1, 
-      duration: 1.5, 
-      ease: "power2.inOut" 
-    });
-
     const mm = gsap.matchMedia();
 
     mm.add({
@@ -78,21 +71,28 @@ export default function PhoneShowcase() {
   return (
     // CAMBIO AQUÍ: Agregamos dark:bg-[#050505] y dark:text-[#f0f0f0]
     <div ref={sectionRef} className="relative h-[600vh] bg-white text-gray-900 overflow-clip font-sans transition-colors duration-300 w-full max-w-full">
+      <h2 className="sr-only">Componentes que reparamos</h2>
       {/* Fuentes Syncopate/Space Mono: cargadas globalmente vía next/font en el layout */}
 
       {/* 6. Contenedor Sticky */}
       <div 
         ref={contentRef} 
-        className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden opacity-0" 
+        className="sticky top-0 h-screen w-full flex flex-col items-center justify-center overflow-hidden" 
         style={{ perspective: "2000px" }}
       >
         
-        {/* FONDO: SERVICIO TÉCNICO (decorativo, oculto a lectores de pantalla) */}
+        {/* FONDO: SERVICIO TÉCNICO (decorativo). Texto en pseudo-elemento para que no cuente como LCP. */}
         <div aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 opacity-5 flex flex-col justify-between py-10">
-          <div className="font-display font-bold text-[12vw] text-center" 
-              style={{ color: isDestroyed ? "#EF4444" : "inherit", transition: "color 0.3s ease" }}>SERVICIO</div>
-          <div className="font-display font-bold text-[12vw] text-center"
-              style={{ color: isDestroyed ? "#EF4444" : "inherit", transition: "color 0.3s ease" }}>TÉCNICO</div>
+          <div
+            data-text="SERVICIO"
+            className="before:block before:content-[attr(data-text)] before:text-center before:font-display before:font-bold before:text-[12vw] before:leading-none"
+            style={{ color: isDestroyed ? "#EF4444" : "inherit", transition: "color 0.3s ease" }}
+          />
+          <div
+            data-text="TÉCNICO"
+            className="before:block before:content-[attr(data-text)] before:text-center before:font-display before:font-bold before:text-[12vw] before:leading-none"
+            style={{ color: isDestroyed ? "#EF4444" : "inherit", transition: "color 0.3s ease" }}
+          />
         </div>
 
         {/* CONTENEDOR TELÉFONO */}

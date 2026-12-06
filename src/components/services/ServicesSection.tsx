@@ -40,7 +40,7 @@ export default function ServicesPagePremium() {
       {/* 1. HERO SECTION */}
       <section className="relative h-screen flex flex-col items-center justify-center overflow-hidden px-6">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
           className="text-center z-10 max-w-4xl"
@@ -50,9 +50,9 @@ export default function ServicesPagePremium() {
           </h2>
           <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-bold text-zinc-900 tracking-tighter leading-[0.9] break-words">
             {content.titleA} <br />
-            <span className="text-zinc-400 dark:text-zinc-600">{content.titleB}</span>
+            <span className="text-zinc-500 dark:text-zinc-400">{content.titleB}</span>
           </h1>
-          <p className="mt-8 text-xl md:text-2xl text-zinc-500 dark:text-zinc-400 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-8 text-xl md:text-2xl text-zinc-600 dark:text-zinc-400 font-medium max-w-2xl mx-auto leading-relaxed">
             {content.desc}
           </p>
           <motion.div
@@ -98,7 +98,7 @@ export default function ServicesPagePremium() {
                 className="border-t border-zinc-200 dark:border-zinc-800 pt-6"
               >
                 <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                <p className="text-zinc-500 font-medium leading-relaxed">{item.text}</p>
+                <p className="text-zinc-600 font-medium leading-relaxed">{item.text}</p>
               </motion.div>
             ))}
           </div>
@@ -109,7 +109,7 @@ export default function ServicesPagePremium() {
       <section id="servicios" className="py-32 px-6 scroll-mt-20">
         <div className="max-w-6xl mx-auto mb-16 text-center">
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{content.gridTitle}</h2>
-          <p className="text-xl text-zinc-500">{content.gridDesc}</p>
+          <p className="text-xl text-zinc-600">{content.gridDesc}</p>
         </div>
 
         <motion.div
@@ -161,7 +161,7 @@ export default function ServicesPagePremium() {
           <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-8">
             {content.ctaTitle}
           </h2>
-          <p className="text-2xl text-zinc-500 mb-12 font-medium">
+          <p className="text-2xl text-zinc-600 mb-12 font-medium">
             {content.ctaDesc}
           </p>
           {/* BOTÓN WHATSAPP CONECTADO */}
