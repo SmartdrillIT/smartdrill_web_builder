@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://smartdrill.net/sitemap.xml
