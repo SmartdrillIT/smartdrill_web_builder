@@ -33,6 +33,56 @@
     "name": "SmartDrill",
     "role": "tu técnico virtual"
   },
+  "hands": {
+    "title": "En manos expertas",
+    "desc": "No adivinamos, analizamos. Respaldados por más de 20 años de experiencia en servicio al cliente.",
+    "cta": "Cotizar mi reparación",
+    "pillars": [
+      {
+        "title": "Confianza comprobada",
+        "desc": "Más de 20 años de experiencia en servicio al cliente respaldan cada equipo que recibimos."
+      },
+      {
+        "title": "Auditoría técnica",
+        "desc": "Revisión profunda a nivel de componentes: placas, micro soldadura y periféricos para un diagnóstico real."
+      },
+      {
+        "title": "Claridad y estimación",
+        "desc": "Te entregamos el diagnóstico y el precio exacto; tú tienes la última palabra antes de intervenir el equipo."
+      }
+    ]
+  },
+  "handsRepair": {
+    "title": "Lo que hacemos en el local",
+    "desc": "Reparación de hardware y software todos los días, para todas las marcas. La mayoría de arreglos quedan listos el mismo día.",
+    "items": [
+      {
+        "title": "Pantallas y táctiles",
+        "desc": "Displays originales y de alta fidelidad, instalados y calibrados."
+      },
+      {
+        "title": "Baterías y pines de carga",
+        "desc": "Autonomía como nueva y carga estable garantizada."
+      },
+      {
+        "title": "Micro soldadura y placas",
+        "desc": "Reparación a nivel de placa con precisión quirúrgica."
+      },
+      {
+        "title": "Desbloqueos y cuentas Google",
+        "desc": "Cuentas y bloqueos resueltos de forma segura."
+      }
+    ]
+  },
+  "handsTrust": {
+    "title": "Diagnóstico profundo y precio exacto",
+    "desc": "Analizamos tu equipo a nivel de componentes para encontrar la raíz real de la falla. Te decimos el precio exacto de la reparación antes de tocarlo: sin sorpresas, sin costos ocultos.",
+    "cta": "Pedir mi diagnóstico",
+    "stats": [
+      { "value": "Gratis", "label": "Diagnóstico inicial" },
+      { "value": "Exacto", "label": "Precio por adelantado" }
+    ]
+  },
   "repairModal": {
     "title": "¿Qué le sucede a tu equipo?",
     "options": {
@@ -215,29 +265,5 @@
   "navMobile": {
     "home": "INICIO",
     "swipe": "Desliza"
-  },
-  "authLogin": {
-    "title": "ACCESS_PORTAL",
-    "subtitle": "DISTRIBUTOR AUTHORIZATION REQUIRED",
-    "footer": "NO ACCOUNT? REQUEST ACCESS // REGISTRO",
-    "userPh": "USERNAME / ID",
-    "passPh": "PASSWORD",
-    "submit": "INITIATE SESSION",
-    "badCreds": "Credenciales inválidas"
-  },
-  "authRegistro": {
-    "title": "NEW_DISTRIBUTOR",
-    "subtitle": "CREATE YOUR ACCESS CREDENTIALS",
-    "footer": "Already authorized? Log in here",
-    "namePh": "FULL NAME",
-    "userPh": "USERNAME",
-    "phonePh": "PHONE",
-    "emailPh": "EMAIL ADDRESS",
-    "passPh": "PASSWORD",
-    "passPh2": "CONFIRM PASSWORD",
-    "submit": "CREATE ACCOUNT",
-    "badCreds": "Credenciales inválidas",
-    "mismatch": "Las contraseñas no coinciden",
-    "errorCreate": "Error al crear la cuenta. Intente de nuevo."
   }
 }

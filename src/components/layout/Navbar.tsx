@@ -173,7 +173,7 @@ export default function Navbar() {
           <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-900 shadow-md">
             <span className="relative block h-8 w-8">
               <Image
-                src="/logosmartdrillV2.png"
+                src="/logo-smartdrill.webp"
                 alt="Logo SmartDrill"
                 fill
                 sizes="32px"
@@ -205,7 +205,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={toggleLanguage}
-            aria-label={language === "es" ? "Cambiar a inglés" : "Switch to Spanish"}
+            aria-label={language === "es" ? "ES — Cambiar a inglés" : "EN — Switch to Spanish"}
             className="lang-btn px-2 py-1.5 text-xs font-bold text-zinc-600 hover:text-zinc-900 flex items-center gap-1.5"
           >
             <Globe size={14} />
@@ -264,7 +264,7 @@ export default function Navbar() {
                   role="button"
                   tabIndex={0}
                   aria-label={item.isAction
-                    ? (language === "es" ? "Cambiar idioma" : "Change language")
+                    ? `${item.name} — ${language === "es" ? "Cambiar idioma" : "Change language"}`
                     : item.name}
                   aria-current={!item.isAction && pathname === item.href ? "page" : undefined}
                   aria-pressed={item.isAction ? undefined : isActive}

@@ -17,6 +17,10 @@
 /.next/
 /out/
 
+# artefactos de build locales (no subir a GitHub)
+/smartdrill-build.zip
+*.zip
+
 # production
 /build
 

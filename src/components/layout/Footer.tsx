@@ -21,7 +21,7 @@ export default function Footer() {
           <div className="lg:col-span-2 flex flex-col items-center lg:items-start gap-4 text-center lg:text-left">
             <div className="flex flex-row items-center gap-3">
               <Image
-                src="/logosmartdrillV2.png"
+                src="/logo-smartdrill.webp"
                 alt="Smart Drill"
                 width={40}
                 height={40}
@@ -56,11 +56,11 @@ export default function Footer() {
 
           {/* Columna Navegación - Adaptada a 2 columnas en móvil */}
           <div className="flex flex-col items-center lg:items-end lg:col-start-4 gap-5 text-center lg:text-right">
-            <nav className="flex flex-col items-center lg:items-end gap-2 text-[0.8125rem] font-medium text-zinc-600">
-              <Link href="/servicios" className="hover:text-zinc-900 transition-colors tracking-wide">{nav.servicios}</Link>
-              <Link href="/marcas" className="hover:text-zinc-900 transition-colors tracking-wide">{nav.marcas}</Link>
-              <Link href="#" className="hover:text-zinc-900 transition-colors tracking-wide">{nav.newsletter}</Link>
-              <Link href="https://wa.me/0987980898" className="hover:text-zinc-900 transition-colors tracking-wide">{nav.contacto}</Link>
+            <nav className="flex flex-col items-center lg:items-end gap-1 text-[0.8125rem] font-medium text-zinc-600">
+              <Link href="/servicios" className="inline-flex min-h-6 items-center py-1.5 hover:text-zinc-900 transition-colors tracking-wide">{nav.servicios}</Link>
+              <Link href="/marcas" className="inline-flex min-h-6 items-center py-1.5 hover:text-zinc-900 transition-colors tracking-wide">{nav.marcas}</Link>
+              <Link href="#" className="inline-flex min-h-6 items-center py-1.5 hover:text-zinc-900 transition-colors tracking-wide">{nav.newsletter}</Link>
+              <Link href="https://wa.me/0987980898" className="inline-flex min-h-6 items-center py-1.5 hover:text-zinc-900 transition-colors tracking-wide">{nav.contacto}</Link>
             </nav>
             
             <div>
@@ -78,8 +78,8 @@ export default function Footer() {
             <Link href="/privacidad" className="hover:text-zinc-900 transition-colors">{content.links.terms}</Link>
           </div>
           
-          <div className="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity">
-            <span className="text-[0.75rem] font-medium text-zinc-500 uppercase tracking-tighter">Powered by</span>
+          <div className="flex items-center gap-2 opacity-100 transition-opacity">
+            <span className="text-[0.75rem] font-medium text-zinc-600 uppercase tracking-tighter">Powered by</span>
             <span className="text-[0.75rem] font-bold text-zinc-900 tracking-widest">EQUAFORCE</span>
           </div>
         </div>

@@ -1,32 +1,5 @@
 /** Tipos de la capa de servicios/API. */
 
-export interface DistributorUser {
-  id?: number;
-  name?: string;
-  username?: string;
-  email?: string;
-  phone?: string;
-  [key: string]: unknown;
-}
-
-export interface AuthResponse {
-  access_token: string;
-  token_type?: string;
-  user?: DistributorUser;
-}
-
-export interface LoginCredentials {
-  username: string;
-  password: string;
-}
-
-export interface RegisterData extends LoginCredentials {
-  name: string;
-  email: string;
-  phone?: string;
-  password_confirmation: string;
-}
-
 export interface Reparacion {
   id?: number | string;
   [key: string]: unknown;
@@ -35,4 +8,24 @@ export interface Reparacion {
 export class ApiError extends Error {
   status?: number;
   errors?: Record<string, string[]>;
+}
+
+/** Respuesta resumida de PageSpeed Insights (Lighthouse). */
+export interface LighthouseAudit {
+  url: string;
+  strategy: string;
+  categories: {
+    performance: number;
+    accessibility: number;
+    "best-practices": number;
+    seo: number;
+  };
+  lighthouseVersion: string;
+  fetchTime: string;
+}
+
+/** Payload de petición a la ruta /api/lighthouse. */
+export interface LighthouseRequest {
+  url: string;
+  strategy?: "mobile" | "desktop";
 }

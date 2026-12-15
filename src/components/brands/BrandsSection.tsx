@@ -77,7 +77,7 @@ export default function BrandsSectionPremium() {
           {!selectedBrand && (
             <motion.header 
               key="main-header"
-              initial={{ opacity: 0, y: 20 }} 
+              initial={false}
               animate={{ opacity: 1, y: 0 }} 
               exit={{ opacity: 0, y: -20, transition: { duration: 0.3 } }}
               className="mb-20 text-center max-w-4xl mx-auto"
@@ -85,7 +85,7 @@ export default function BrandsSectionPremium() {
               
               <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-zinc-900 dark:text-white leading-[0.9]">
                 {content.heroA} <br />
-                <span className="text-zinc-400 dark:text-zinc-600">{content.heroB}</span>
+                <span className="text-zinc-500 dark:text-zinc-400">{content.heroB}</span>
               </h1>
             </motion.header>
           )}

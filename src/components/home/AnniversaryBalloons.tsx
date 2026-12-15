@@ -49,11 +49,12 @@ export default function AnniversaryBalloons() {
         {/* Globo número 2 */}
         <div className="animate-bob-1 relative">
           <Image
-            src="/balloon-2.png" // Reemplaza con la ruta de tu imagen 3D real
+            src="/balloon-2.webp"
             alt="Globo 2"
             width={256}
-            height={256}
-            priority
+            height={342}
+            loading="eager"
+            sizes="(max-width: 640px) 8rem, (max-width: 768px) 12rem, 16rem"
             className="w-32 sm:w-48 md:w-64 h-auto drop-shadow-2xl"
           />
           {/* Cuerda decorativa (opcional) */}
@@ -63,11 +64,12 @@ export default function AnniversaryBalloons() {
         {/* Globo número 0 */}
         <div className="animate-bob-2 relative mt-4 md:mt-8">
           <Image
-            src="/balloon-0.png" // Reemplaza con la ruta de tu imagen 3D real
+            src="/balloon-0.webp"
             alt="Globo 0"
             width={256}
-            height={256}
-            priority
+            height={306}
+            loading="eager"
+            sizes="(max-width: 640px) 8rem, (max-width: 768px) 12rem, 16rem"
             className="w-32 sm:w-48 md:w-64 h-auto drop-shadow-2xl"
           />
           {/* Cuerda decorativa (opcional) */}
