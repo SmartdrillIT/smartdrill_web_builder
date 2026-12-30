@@ -8,11 +8,6 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  experimental: {
-    // Elimina la solicitud CSS que bloquea el renderizado inicial.
-    inlineCss: true,
-  },
-
   images: {
     // Requerido por `output: "export"`: no hay servidor de optimización.
     unoptimized: true,
