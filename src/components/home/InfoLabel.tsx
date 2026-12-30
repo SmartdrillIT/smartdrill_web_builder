@@ -14,14 +14,14 @@ export default function InfoLabel({ className, align, icon, title, subtitle, tec
   const isLeft = align === 'left';
   
   return (
-    <div className={`z-50 flex items-center gap-0 w-max group ${className}`}>
+    <div className={`z-50 flex items-center gap-0 w-max group ${isLeft ? 'origin-right' : 'origin-left'} md:scale-[0.82] lg:scale-100 ${className}`}>
       {/* Línea conectora estilo "Hairline" de Apple */}
-      <div className={`hidden sm:flex items-center ${isLeft ? 'order-last' : 'order-first'}`}>
-        {!isLeft && <div className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-white z-10" />}
-        <div className={`w-12 md:w-20 h-[0.5px] bg-zinc-300 dark:bg-zinc-700 ${
+      <div className={`hidden md:flex items-center ${isLeft ? 'order-last' : 'order-first'}`}>
+        {!isLeft && <div className="w-2 h-2 shrink-0 rounded-full bg-zinc-900 ring-2 ring-zinc-900/15 dark:bg-white z-10" />}
+        <div className={`w-10 lg:w-16 h-[1px] bg-zinc-400 dark:bg-zinc-600 ${
           isLeft ? 'origin-right' : 'origin-left'
         } group-hover:scale-x-110 transition-transform duration-700 ease-out`} />
-        {isLeft && <div className="w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-white z-10" />}
+        {isLeft && <div className="w-2 h-2 shrink-0 rounded-full bg-zinc-900 ring-2 ring-zinc-900/15 dark:bg-white z-10" />}
       </div>
 
       {/* Tarjeta Principal Estilo Vidrio (Glassmorphism) */}
@@ -49,19 +49,19 @@ export default function InfoLabel({ className, align, icon, title, subtitle, tec
                <h3 className="text-[0.8125rem] font-bold text-zinc-900 dark:text-white tracking-tight leading-none mb-1">
                 {title}
                </h3>
-               <p className="text-[0.75rem] font-medium text-zinc-500 dark:text-zinc-400 leading-snug mb-2 max-w-[10rem]">
+               <p className="text-[0.72rem] font-medium text-zinc-500 dark:text-zinc-400 leading-snug mb-2 max-w-[13rem]">
                 {subtitle}
                </p>
                
                {/* Badges de especificaciones */}
                <div className="flex items-center gap-1.5">
                  <div className="inline-flex items-center px-2 py-0.5 bg-zinc-200/50 dark:bg-zinc-700/30 rounded-md">
-                    <span className="text-[0.75rem] font-bold text-zinc-600 dark:text-zinc-300 tracking-wide uppercase">
+                    <span className="text-[0.7rem] font-bold text-zinc-600 dark:text-zinc-300 tracking-wide uppercase">
                         {tech}
                     </span>
                  </div>
                  {quality && (
-                   <span className="text-[0.75rem] font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20">
+                   <span className="text-[0.7rem] font-bold text-white bg-zinc-900 px-2 py-0.5 rounded-md uppercase tracking-wide">
                      {quality}
                    </span>
                  )}

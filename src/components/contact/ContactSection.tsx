@@ -26,12 +26,13 @@ interface ContactMethod {
 }
 
 export default function ContactSectionPremium() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const content = t("contact");
+  const locationCopy = t("location");
   const containerRef = useRef(null);
 
   // Enlace corregido para asegurar que el iframe funcione correctamente
-  const mapSrc = MAPS_EMBED_SRC;
+  const mapSrc = `${MAPS_EMBED_SRC}&hl=${language}`;
   const mapLink = MAPS_LINK;
 
   useEffect(() => {
@@ -171,15 +172,15 @@ export default function ContactSectionPremium() {
           <div className="map-container lg:col-span-2 h-[25rem] md:h-[31.25rem] rounded-[2.5rem] overflow-hidden border border-zinc-200/60 dark:border-zinc-800/60 relative bg-zinc-100 dark:bg-[#161616]">
             <iframe 
                src={mapSrc} 
-               title="Mapa de ubicación Smart Drill"
+               title={locationCopy.mapTitle}
                width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy"
                className="grayscale-[0.3] dark:invert dark:grayscale-[0.8] opacity-80 transition-opacity duration-500 hover:opacity-100"
             />
             
             <div className="absolute bottom-6 left-6 right-6 md:left-auto md:right-6 p-4 md:p-6 bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-xl rounded-3xl border border-white/20 dark:border-zinc-700/50 flex flex-col sm:flex-row justify-between items-center gap-4 shadow-lg">
                 <div className="text-center sm:text-left">
-                  <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">Dirección Principal</p>
-                  <p className="font-bold text-lg text-zinc-900 dark:text-white tracking-tight">S15-190 P.V. Maldonado</p>
+                  <p className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">{content.addressTitle}</p>
+                  <p className="font-bold text-lg text-zinc-900 dark:text-white tracking-tight">{content.addressLine}</p>
                 </div>
                 <a 
                   href={mapLink}
@@ -187,7 +188,7 @@ export default function ContactSectionPremium() {
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-600 px-6 py-3 rounded-full text-white font-semibold text-sm hover:bg-blue-700 active:scale-95 transition-all"
                 >
-                  <Navigation size="1rem" /> Cómo llegar
+                  <Navigation size="1rem" /> {content.directions}
                 </a>
             </div>
           </div>
@@ -201,7 +202,7 @@ export default function ContactSectionPremium() {
                   <Clock size="1.5rem" />
                 </div>
                 <h3 className="text-3xl font-bold tracking-tight mb-4 leading-none">
-                  Horario de <br/>Atención.
+                  {content.scheduleA} <br/>{content.scheduleB}
                 </h3>
                 <div className="mb-8">
                   <OpenStatusBadge className="bg-zinc-100 dark:bg-[#222] border-transparent" />
@@ -209,8 +210,8 @@ export default function ContactSectionPremium() {
                 
                 <div className="space-y-5">
                   {[
-                    { label: "Lunes a Viernes", time: "09:00 - 18:00" },
-                    { label: "Sábados", time: "10:00 - 14:00" }
+                    { label: content.hoursWeek, time: "09:00 - 18:00" },
+                    { label: content.hoursSaturday, time: "10:00 - 14:00" }
                   ].map((h, i) => (
                     <div key={i} className="flex flex-col gap-1 border-b border-zinc-200 pb-4">
                       <span className="text-sm font-medium text-zinc-500">{h.label}</span>
@@ -218,8 +219,8 @@ export default function ContactSectionPremium() {
                     </div>
                   ))}
                   <div className="flex justify-between items-center pt-2 opacity-70">
-                    <span className="text-sm font-medium">Domingo</span>
-                    <span className="font-semibold text-sm bg-zinc-100 px-3 py-1 rounded-full">Cerrado</span>
+                    <span className="text-sm font-medium">{content.hoursSunday}</span>
+                    <span className="font-semibold text-sm bg-zinc-100 px-3 py-1 rounded-full">{content.closedLabel}</span>
                   </div>
                 </div>
              </div>

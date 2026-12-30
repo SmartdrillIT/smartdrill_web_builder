@@ -4,13 +4,15 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Smartphone, Wrench, ArrowRight, Globe, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Globe, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import DynamicIsland from "./DynamicIsland";
 import gsap from "gsap";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [scrollCollapsed, setScrollCollapsed] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const { language, setLanguage, t } = useLanguage();
@@ -26,28 +28,30 @@ export default function Navbar() {
 
   const [hasInteracted, setHasInteracted] = useState(false);
 
+  const expanded = !scrollCollapsed || hovered;
+
   const content = t("navbar");
   const navMobile = t("navMobile");
   const servicesName = content?.links?.services || "Servicios";
   const brandsName = content?.links?.brands || "Marcas";
   const contactName = content?.links?.contact || "Contáctanos";
-  const homeName = navMobile?.home || "INICIO";
+  const mobileHomeName = navMobile?.home || "INICIO";
   const swipeHint = navMobile?.swipe || "Desliza";
 
-  const DESKTOP_ITEMS = [
-    { name: servicesName, href: "/servicios", icon: Wrench },
-    { name: brandsName, href: "/marcas", icon: Smartphone },
+  const DESKTOP_ITEMS: { name: string; href: string }[] = [
+    { name: servicesName, href: "/servicios" },
+    { name: brandsName, href: "/marcas" },
   ];
 
   const MOBILE_ITEMS = useMemo(
     () => [
-      { name: homeName, href: "/" },
+      { name: mobileHomeName, href: "/" },
       { name: servicesName.toUpperCase(), href: "/servicios" },
       { name: brandsName.toUpperCase(), href: "/marcas" },
       { name: contactName.toUpperCase(), href: "/contacto" },
       { name: language === "es" ? "ENGLISH" : "ESPAÑOL", isAction: true },
     ],
-    [homeName, servicesName, brandsName, contactName, language]
+    [mobileHomeName, servicesName, brandsName, contactName, language]
   );
 
   const ANGLE_STEP = 22;
@@ -58,8 +62,28 @@ export default function Navbar() {
       { y: 0, opacity: 1, duration: 1.2, delay: 0.5, ease: "power4.out" }
     );
 
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 6) {
+        if (y <= 40) setScrollCollapsed(false);
+        else setScrollCollapsed(y > lastY);
+        lastY = y;
+      }
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -157,68 +181,120 @@ export default function Navbar() {
   };
 
   return (
-    <header ref={headerRef} className="fixed top-0 z-[100] w-full flex justify-center pt-2 md:pt-3 px-4 pointer-events-none opacity-0">
-      
-      {/* ISLA DINÁMICA: Estilo Premium (Negro + Verde) */}
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-[100] flex justify-center px-4 pt-[20px] pointer-events-none opacity-0">
+
+      {/* ISLA DINÁMICA: avisos de cotización */}
       <DynamicIsland />
 
-      {/* DESKTOP NAVBAR: cambia h-14 por h-16 */}
+      {/* DESKTOP NAVBAR: píldora Dynamic Island */}
       <div
-        className={`hidden md:flex pointer-events-auto items-center justify-between w-[95%] max-w-6xl h-16 transition-all duration-500 rounded-full pl-3 pr-4 border relative z-[100] shadow-[0_8px_30px_rgba(0,0,0,0.08)] ${
-          scrolled ? "bg-white/95 backdrop-blur-2xl border-zinc-200 scale-[0.98]" : "bg-white border-zinc-200/70"
-        }`}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="pointer-events-auto relative z-[100] hidden h-[64px] items-center overflow-hidden rounded-full bg-[#0A0A0A] p-[10px] shadow-[0_18px_50px_-10px_rgba(0,0,0,0.55)] ring-1 ring-white/10 md:flex"
       >
-        <Link href="/" className="flex items-center gap-3 group shrink-0 min-w-0">
-          {/* Insignia oscura: el logo en blanco resalta mucho más */}
-          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-900 shadow-md">
-            <span className="relative block h-8 w-8">
-              <Image
-                src="/logo-smartdrill.webp"
-                alt="Logo SmartDrill"
-                fill
-                sizes="32px"
-                priority
-                className="object-contain brightness-0 invert"
-              />
-            </span>
+        <Link
+          href="/"
+          aria-label={language === "es" ? "SmartDrill — Inicio" : "SmartDrill — Home"}
+          className="flex shrink-0 items-center gap-2.5 pl-2.5 pr-2"
+        >
+          <span className="relative block h-7 w-7 shrink-0">
+            <Image
+              src="/logo-smartdrill.webp"
+              alt=""
+              fill
+              sizes="28px"
+              priority
+              className="object-contain brightness-0 invert"
+            />
           </span>
-          <span className="text-xl font-extrabold tracking-tight text-zinc-900 truncate">
-            Smart<span className="text-zinc-500">Drill</span>
+          <span className="whitespace-nowrap text-[19px] font-extrabold leading-none tracking-tight text-white">
+            Smart<span className="text-zinc-400">Drill</span>
           </span>
         </Link>
 
-        <nav className="flex items-center gap-1.5">
-          {DESKTOP_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-[0.875rem] font-medium rounded-full transition-all ${
-                pathname === item.href
-                  ? "bg-zinc-900 text-white shadow-md"
-                  : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
-              }`}
-            >
-              <item.icon size={14} /> {item.name}
-            </Link>
-          ))}
-          <div className="h-4 w-px bg-zinc-200 mx-2" />
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={language === "es" ? "ES — Cambiar a inglés" : "EN — Switch to Spanish"}
-            className="lang-btn px-2 py-1.5 text-xs font-bold text-zinc-600 hover:text-zinc-900 flex items-center gap-1.5"
-          >
-            <Globe size={14} />
-            {language.toUpperCase()}
-          </button>
-          <Link
-            href="/contacto"
-            className="ml-2 flex items-center gap-1.5 bg-zinc-900 px-4 py-2 text-[0.875rem] font-bold text-white rounded-full hover:bg-zinc-800 active:scale-95 transition-all shadow-lg shadow-zinc-900/10"
-          >
-            <span>{contactName}</span>
-            <ArrowRight size={14} />
-          </Link>
-        </nav>
+        {/* Contenido expandible */}
+        <div
+          inert={!expanded}
+          aria-hidden={!expanded}
+          className={`grid transition-[grid-template-columns,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            expanded ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0"
+          }`}
+        >
+          <div className="min-w-0 overflow-hidden">
+            <div className="flex w-max items-center gap-1 whitespace-nowrap pl-3 pr-1">
+              <nav
+                className="flex items-center gap-0.5"
+                aria-label={language === "es" ? "Navegación principal" : "Main navigation"}
+              >
+                {DESKTOP_ITEMS.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex shrink-0 items-center rounded-full px-3 py-2 text-[14px] font-medium leading-none transition-colors ${
+                      pathname === item.href
+                        ? "text-white"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </nav>
+
+              <span className="mx-2 h-4 w-px shrink-0 bg-white/15" aria-hidden="true" />
+
+              <button
+                type="button"
+                onClick={toggleLanguage}
+                aria-label={language === "es" ? "ES — Cambiar a inglés" : "EN — Switch to Spanish"}
+                className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-bold leading-none tracking-wide text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <Globe size={13} />
+                {language.toUpperCase()}
+              </button>
+
+              <Link
+                href="/contacto"
+                className="ml-1 flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-[#6366F1] px-5 text-[14px] font-semibold leading-none text-white transition-[background-color,transform] duration-300 hover:bg-[#7478F5] active:scale-[0.97]"
+              >
+                {contactName}
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Indicador de 3 puntos (estado colapsado) */}
+        <div
+          aria-hidden="true"
+          className={`flex shrink-0 items-center overflow-hidden transition-[width,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            expanded ? "w-0 opacity-0" : "w-[54px] opacity-100"
+          }`}
+        >
+          <span className="flex w-full items-center justify-center gap-[5px] pl-2 pr-3">
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="h-[5px] w-[5px] shrink-0 rounded-full bg-white"
+                animate={
+                  expanded
+                    ? { scale: 1, opacity: 1 }
+                    : { scale: [1, 1.5, 1], opacity: [0.4, 1, 0.4] }
+                }
+                transition={
+                  expanded
+                    ? { duration: 0.2 }
+                    : {
+                        duration: 1.2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: i * 0.16,
+                      }
+                }
+              />
+            ))}
+          </span>
+        </div>
       </div>
 
       {/* MÓVIL NAVBAR */}

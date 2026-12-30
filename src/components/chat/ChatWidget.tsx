@@ -14,15 +14,64 @@ export default function ChatWidget() {
   const { t } = useLanguage();
   const chat = t("chat");
   const mascot = t("mascot");
-  // Ojos que siguen el cursor (solo afecta al avatar con animate).
+  // Ojos que siguen el cursor (solo afecta al avatar con animate xd).
   const { ref } = useGaze({ travel: 3, lookAt: "pointer" });
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<{ text: string; isBot: boolean }[]>([
-    { text: chat.greeting, isBot: true }
-  ]);
+  const [messages, setMessages] = useState<{ text: string; isBot: boolean }[]>([]);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showMascotBubble, setShowMascotBubble] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const displayMessages = [{ text: chat.greeting, isBot: true }, ...messages];
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // En móvil la etiqueta de la mascota aparece una vez y se oculta; luego solo
+  // reaparece cuando el usuario lleva un rato sin interactuar (modo reposo).
+  useEffect(() => {
+    if (!isMobile || isOpen) return;
+
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const showFor = (ms: number) => {
+      setShowMascotBubble(true);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => setShowMascotBubble(false), ms);
+    };
+
+    const initialTimer = setTimeout(() => showFor(4500), 0);
+
+    const onActivity = () => {
+      setShowMascotBubble(false);
+      clearTimeout(hideTimer);
+      clearTimeout(initialTimer);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => showFor(5000), 12000);
+    };
+
+    window.addEventListener("scroll", onActivity, { passive: true });
+    window.addEventListener("touchstart", onActivity, { passive: true });
+    window.addEventListener("pointerdown", onActivity, { passive: true });
+    window.addEventListener("keydown", onActivity);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearTimeout(hideTimer);
+      clearTimeout(idleTimer);
+      window.removeEventListener("scroll", onActivity);
+      window.removeEventListener("touchstart", onActivity);
+      window.removeEventListener("pointerdown", onActivity);
+      window.removeEventListener("keydown", onActivity);
+    };
+  }, [isMobile, isOpen]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -30,7 +79,7 @@ export default function ChatWidget() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages, isTyping]);
+  }, [messages, isTyping, chat.greeting]);
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -40,17 +89,25 @@ export default function ChatWidget() {
     setMessages(prev => [...prev, { text: userMessage, isBot: false }]);
     setIsTyping(true);
 
-    const conversationHistory = messages.map(msg => ({
+    const conversationHistory = displayMessages.map(msg => ({
       role: msg.isBot ? "assistant" : "user",
       content: msg.text
     }));
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
 
     try {
       const response = await fetch(CHAT_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: userMessage, history: conversationHistory }),
+        signal: controller.signal,
       });
+
+      if (!response.ok) {
+        throw new Error(`Chat API responded ${response.status}`);
+      }
 
       const data = await response.json();
       setIsTyping(false);
@@ -66,6 +123,8 @@ export default function ChatWidget() {
       setIsTyping(false);
       console.error("Chat error:", error);
       setMessages(prev => [...prev, { text: chat.error, isBot: true }]);
+    } finally {
+      clearTimeout(timeout);
     }
   };
 
@@ -75,7 +134,7 @@ export default function ChatWidget() {
       
       {/* Chat Window */}
       {isOpen && (
-        <div id="smartdrill-chat" role="dialog" aria-label="Asistente Smart Drill" className="pointer-events-auto bg-white/95 backdrop-blur-[30px] rounded-[2rem] shadow-[0_25px_80px_rgba(0,0,0,0.15)] w-[calc(100vw-2rem)] max-w-[21.25rem] h-[min(28.125rem,70vh)] flex flex-col overflow-hidden border border-zinc-200 origin-bottom-right transition-all">
+        <div id="smartdrill-chat" role="dialog" aria-label={chat.name} className="pointer-events-auto bg-white/95 backdrop-blur-[30px] rounded-[2rem] shadow-[0_25px_80px_rgba(0,0,0,0.15)] w-[calc(100vw-2rem)] max-w-[21.25rem] h-[min(28.125rem,70vh)] flex flex-col overflow-hidden border border-zinc-200 origin-bottom-right transition-all">
           
           {/* Header */}
           <div className="border-b border-zinc-100 p-4 flex justify-between items-center bg-zinc-50">
@@ -98,7 +157,7 @@ export default function ChatWidget() {
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-hide">
-            {messages.map((msg, i) => (
+            {displayMessages.map((msg, i) => (
               <div key={i} className={`flex items-end gap-2 ${msg.isBot ? "justify-start" : "justify-end"}`}>
                 {msg.isBot && (
                   <Blobatar
@@ -159,8 +218,8 @@ export default function ChatWidget() {
 
       {/* Launcher: burbuja + botón con la mascota, abajo a la derecha */}
       <div className="pointer-events-auto flex items-end gap-3">
-        {!isOpen && (
-          <div className="mb-1 rounded-2xl bg-white px-4 py-2 shadow-lg ring-1 ring-black/5">
+        {!isOpen && (!isMobile || showMascotBubble) && (
+          <div className="mb-1 rounded-2xl bg-white px-4 py-2 shadow-lg ring-1 ring-black/5 transition-all duration-300">
             <p className="text-sm font-semibold text-zinc-900">{mascot.name}</p>
             <p className="text-sm text-zinc-500">{mascot.role}</p>
           </div>

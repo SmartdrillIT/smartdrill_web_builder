@@ -85,7 +85,8 @@ export default function RepairModal({ activeModel, selectedBrand, onClose }: Rep
     const message = buildQuoteMessage(
       content.whatsappMessage,
       `${brand} ${activeModel.name}`,
-      detail ? [...labels, `Detalle adicional: ${detail}`] : labels
+      detail ? [...labels, `${content.detailLabel}: ${detail}`] : labels,
+      content.generalIssue
     );
 
     openWhatsApp(message);
@@ -137,7 +138,7 @@ export default function RepairModal({ activeModel, selectedBrand, onClose }: Rep
               </div>
               <button
                 onClick={onClose}
-                aria-label="Cerrar"
+                aria-label={content.close}
                 className="md:hidden h-9 w-9 shrink-0 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition-colors"
               >
                 <X className="h-5 w-5" />
@@ -231,7 +232,7 @@ export default function RepairModal({ activeModel, selectedBrand, onClose }: Rep
             <div className="absolute h-[120%] w-[120%] rounded-full bg-blue-500/5 blur-3xl" />
             <button
               onClick={onClose}
-              aria-label="Cerrar"
+              aria-label={content.close}
               className="absolute top-8 right-8 h-10 w-10 rounded-full bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white shadow-sm transition-colors z-10"
             >
               <X className="h-5 w-5" />

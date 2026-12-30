@@ -27,11 +27,12 @@ export function notifyQuoteSent(detail: QuoteSentDetail): void {
 export function buildQuoteMessage(
   template: string,
   modelLabel: string,
-  issues: string[]
+  issues: string[],
+  fallbackIssue: string
 ): string {
   const issuesText =
     issues.length > 0 ? issues.map((issue) => `- ${issue}`).join("\n") : "";
   return template
     .replace("{model}", modelLabel)
-    .replace("{issues}", issuesText || "- Revisión técnica general");
+    .replace("{issues}", issuesText || `- ${fallbackIssue}`);
 }

@@ -31,7 +31,7 @@ export default function DynamicIsland() {
       // Ancho dinámico: 92% en móvil o 23.75rem en desktop
       const targetWidth = isMobile ? window.innerWidth * 0.92 : "23.75rem";
       // Posición: justo debajo del área del navbar
-      const targetTop = isMobile ? "5.3125rem" : "3.75rem";
+      const targetTop = isMobile ? "5.3125rem" : "7.5rem";
 
       // Animación de expansión (gota de pintura)
       gsap.fromTo(

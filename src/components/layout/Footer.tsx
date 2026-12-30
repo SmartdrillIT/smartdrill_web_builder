@@ -12,7 +12,7 @@ export default function Footer() {
   const nav = t("footerNav");
 
   return (
-    <footer className="relative border-t border-zinc-200 bg-white transition-colors duration-500 font-sans antialiased">
+    <footer className="relative overflow-hidden border-t border-zinc-200 bg-white transition-colors duration-500 font-sans antialiased">
       <div className="mx-auto max-w-7xl px-6 py-8 md:py-10">
         
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-4 pb-8 md:pb-10">
@@ -64,15 +64,41 @@ export default function Footer() {
             </nav>
             
             <div>
-              <p className="text-[0.75rem] text-zinc-600 tracking-tighter">
+              <p className="text-[0.75rem] text-zinc-600 tracking-tighter" suppressHydrationWarning>
                 {content.copyright.replace("{year}", String(currentYear))}
               </p>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Barra inferior de créditos */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-zinc-200 pt-6 md:flex-row">
+      {/* Firma */}
+      <div className="mx-auto w-full max-w-7xl px-6 pt-2 md:pt-4">
+        <div className="relative mx-auto w-full max-w-5xl overflow-hidden md:overflow-visible">
+          <Image
+            src="/images/footer/firma.png"
+            alt=""
+            aria-hidden="true"
+            width={1723}
+            height={493}
+            draggable={false}
+            className="mx-auto h-auto w-full select-none"
+          />
+          <Image
+            src="/images/footer/mano.webp"
+            alt=""
+            aria-hidden="true"
+            width={625}
+            height={1000}
+            draggable={false}
+            className="pointer-events-none absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 translate-y-[20%] select-none md:bottom-auto md:top-[18%] md:h-[calc(82%+86px)] md:translate-y-0"
+          />
+        </div>
+      </div>
+
+      {/* Barra inferior de créditos */}
+      <div className="mx-auto max-w-7xl px-6 pb-8 pt-4 md:pb-10 md:pt-5">
+        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-[0.75rem] font-medium text-zinc-500 uppercase tracking-[0.2em]">
             <Link href="/privacidad" className="hover:text-zinc-900 transition-colors">{content.links.privacy}</Link>
             <Link href="/privacidad" className="hover:text-zinc-900 transition-colors">{content.links.terms}</Link>

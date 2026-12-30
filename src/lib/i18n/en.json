@@ -27,7 +27,15 @@
     "opensToday": "opens today {time}",
     "opensTomorrow": "opens tomorrow {time}",
     "opensDay": "opens {day} {time}",
-    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    "weekdays": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ]
   },
   "mascot": {
     "name": "SmartDrill",
@@ -50,7 +58,8 @@
         "title": "Clarity and estimate",
         "desc": "We give you the diagnosis and the exact price; you have the final word before we touch your device."
       }
-    ]
+    ],
+    "alt": "Hands holding two phones"
   },
   "handsRepair": {
     "title": "What we do at the shop",
@@ -72,16 +81,24 @@
         "title": "Unlocks and Google accounts",
         "desc": "Accounts and locks resolved securely."
       }
-    ]
+    ],
+    "alt": "iPhones repaired at the shop"
   },
   "handsTrust": {
     "title": "Deep diagnosis and exact pricing",
     "desc": "We analyze your device at component level to find the real root of the failure. We tell you the exact repair price before touching it: no surprises, no hidden costs.",
     "cta": "Request my diagnosis",
     "stats": [
-      { "value": "Free", "label": "Initial diagnosis" },
-      { "value": "Exact", "label": "Upfront price" }
-    ]
+      {
+        "value": "Free",
+        "label": "Initial diagnosis"
+      },
+      {
+        "value": "Exact",
+        "label": "Upfront price"
+      }
+    ],
+    "alt": "Hands handing over a repaired device"
   },
   "repairModal": {
     "title": "What's wrong with your device?",
@@ -96,7 +113,10 @@
     },
     "placeholder": "Other issue or detail...",
     "cta": "Quote via WhatsApp",
-    "whatsappMessage": "Hi! I would like to get a quote for: *{model}*\n\n *Detected issues:*\n{issues}\n\nCould you give me an estimated price?"
+    "whatsappMessage": "Hi! I would like to get a quote for: *{model}*\n\n *Detected issues:*\n{issues}\n\nCould you give me an estimated price?",
+    "close": "Close",
+    "detailLabel": "Additional detail",
+    "generalIssue": "General technical check"
   },
   "servicesSection": {
     "title": "Services"
@@ -124,7 +144,7 @@
         "desc": "If you forgot your account, we help you recover it."
       },
       {
-        "title": "Quick Diagnosis",
+        "title": "Diagnosis / Evaluation",
         "desc": "Detailed professional evaluation without commitment."
       },
       {
@@ -148,7 +168,8 @@
     "status": {
       "closed": "Closed / Offline"
     },
-    "cta": "Get Directions"
+    "cta": "Get Directions",
+    "mapTitle": "Smart Drill location map"
   },
   "footer": {
     "brand": "Smart Drill",
@@ -157,7 +178,7 @@
     "contactTitle": "Contact",
     "address": "123 Main Ave, City",
     "phone": "+593 0987980898",
-    "copyright": "© {year} Smart Drill Technical Service. All rights reserved.",
+    "copyright": "© {year} Smart Drill Service. All rights reserved.",
     "links": {
       "privacy": "Privacy",
       "terms": "Terms"
@@ -178,24 +199,66 @@
     "ctaDesc": "Bring your device today. We leave it like new.",
     "ctaButton": "Contact via WhatsApp",
     "philosophy": [
-      { "title": "Exact Diagnosis", "text": "State-of-the-art tools to find the real problem." },
-      { "title": "Original Quality", "text": "We use OLED, AMOLED screens and the highest fidelity components." },
-      { "title": "Total Warranty", "text": "Your peace of mind first. Every repair is backed." }
+      {
+        "title": "Exact Diagnosis",
+        "text": "State-of-the-art tools to find the real problem."
+      },
+      {
+        "title": "Original Quality",
+        "text": "We use OLED, AMOLED screens and the highest fidelity components."
+      },
+      {
+        "title": "Total Warranty",
+        "text": "Your peace of mind first. Every repair is backed."
+      }
     ],
     "process": [
-      { "title": "Diagnosis", "desc": "We thoroughly evaluate your device to give you an exact quote." },
-      { "title": "Repair", "desc": "Technicians apply micro-soldering with surgical precision." },
-      { "title": "Delivery", "desc": "We test every function before handing it back." }
+      {
+        "title": "Diagnosis",
+        "desc": "We thoroughly evaluate your device to give you an exact quote."
+      },
+      {
+        "title": "Repair",
+        "desc": "Technicians apply micro-soldering with surgical precision."
+      },
+      {
+        "title": "Delivery",
+        "desc": "We test every function before handing it back."
+      }
     ],
     "services": [
-      { "title": "Google", "desc": "If you forgot your Google account, we help you." },
-      { "title": "Maintenance", "desc": "Board and connector treatment after liquid contact." },
-      { "title": "PC Repair", "desc": "Multi-brand hardware/software diagnosis and repair." },
-      { "title": "Charging Port", "desc": "Port and charging board replacement for Android and iOS." },
-      { "title": "Batteries", "desc": "Battery replacement for all Android and iOS models." },
-      { "title": "Micro Soldering", "desc": "FPC, charging IC, capacitor and filter replacement." },
-      { "title": "Screens", "desc": "OLED, AMOLED and Original quality display replacement." },
-      { "title": "Reballing", "desc": "Component soldering (CPU, memory) on the motherboard." }
+      {
+        "title": "Google",
+        "desc": "If you forgot your Google account, we help you."
+      },
+      {
+        "title": "Maintenance",
+        "desc": "Board and connector treatment after liquid contact."
+      },
+      {
+        "title": "PC Repair",
+        "desc": "Multi-brand hardware/software diagnosis and repair."
+      },
+      {
+        "title": "Charging Port",
+        "desc": "Port and charging board replacement for Android and iOS."
+      },
+      {
+        "title": "Batteries",
+        "desc": "Battery replacement for all Android and iOS models."
+      },
+      {
+        "title": "Micro Soldering",
+        "desc": "FPC, charging IC, capacitor and filter replacement."
+      },
+      {
+        "title": "Screens",
+        "desc": "OLED, AMOLED and Original quality display replacement."
+      },
+      {
+        "title": "Reballing",
+        "desc": "Component soldering (CPU, memory) on the motherboard."
+      }
     ]
   },
   "contact": {
@@ -214,7 +277,16 @@
     "correoDesc": "For formal or business inquiries.",
     "ubiTitle": "Location",
     "ubiDesc": "Visit us at our lab.",
-    "verMapa": "View in Maps"
+    "verMapa": "View in Maps",
+    "addressTitle": "Main Address",
+    "addressLine": "S15-190 P.V. Maldonado",
+    "scheduleA": "Opening",
+    "scheduleB": "Hours.",
+    "hoursWeek": "Monday to Friday",
+    "hoursSaturday": "Saturdays",
+    "hoursSunday": "Sunday",
+    "closedLabel": "Closed",
+    "directions": "Get directions"
   },
   "brands": {
     "heroA": "Every brand.",
@@ -222,7 +294,20 @@
     "available": "Available Models",
     "search": "Search your device...",
     "launches": "Releases",
-    "diagnosis": "Diagnosis"
+    "diagnosis": "Diagnosis",
+    "models": "models",
+    "all": "All",
+    "noResults": "No models found for that search.",
+    "noResultsHint": "Try another name or check all available years.",
+    "clearFilters": "Clear filters",
+    "hintBrands": "Tap a brand to see the models we repair",
+    "hintModels": "Tap a model to get a diagnosis quote",
+    "hintYears": "Swipe to filter by year",
+    "stepBrand": "Brand",
+    "stepModel": "Model",
+    "stepDiagnosis": "Diagnosis",
+    "backToBrands": "Back to brands",
+    "clearSearch": "Clear search"
   },
   "palette": {
     "searchPlaceholder": "Search your device to repair...",
@@ -247,7 +332,7 @@
     "name": "Smart Drill Assistant",
     "placeholder": "Type your message...",
     "empty": "Empty server response.",
-    "error": "Connection error. Check that the server is running.",
+    "error": "I could not connect to the assistant. Try again or message us on WhatsApp.",
     "close": "Close chat",
     "open": "Open chat",
     "send": "Send message"
@@ -265,5 +350,75 @@
   "navMobile": {
     "home": "HOME",
     "swipe": "Swipe"
+  },
+  "scrollHint": "Scroll to explore",
+  "editorial": {
+    "badge": "Smart Drill · Technical service",
+    "imgAlt": "Hand holding an iPhone with the iOS App Library open",
+    "titleA": "Your device,",
+    "titleB": "in good",
+    "titleC": "hands.",
+    "desc": "Screens, batteries, charging, software and micro soldering. Clear diagnosis and guaranteed repairs for phones and computers.",
+    "chips": [
+      "Clear diagnosis",
+      "Quality parts",
+      "Warranty"
+    ],
+    "scrollCta": "Scroll to see how it works"
+  },
+  "gallery": {
+    "ariaLabel": "Workshop project gallery",
+    "titleA": "Our work,",
+    "titleB": "up close.",
+    "subtitle": "Diagnosis, micro soldering and precision repairs. This is how every device looks in our hands.",
+    "primaryCta": "Book your diagnosis",
+    "secondaryCta": "Explore the services",
+    "openProject": "View project",
+    "next": "Next project",
+    "back": "Back to carousel",
+    "of": "of"
+  },
+  "showcase": {
+    "srTitle": "Components we repair",
+    "bgA": "TECHNICAL",
+    "bgB": "SERVICE",
+    "items": [
+      {
+        "title": "SCREENS",
+        "subtitle": "OLED, AMOLED and LCD. Original and compatible.",
+        "tech": "OLED/LCD",
+        "quality": "NEW"
+      },
+      {
+        "title": "BOARDS",
+        "subtitle": "Micro soldering and motherboard diagnostics.",
+        "tech": "SMD",
+        "quality": "LAB"
+      },
+      {
+        "title": "REBALLING",
+        "subtitle": "BGA chip reballing.",
+        "tech": "BGA",
+        "quality": "IC"
+      },
+      {
+        "title": "DATA",
+        "subtitle": "Recovery and transfer of information.",
+        "tech": "NAND",
+        "quality": "SAFE"
+      },
+      {
+        "title": "BATTERIES",
+        "subtitle": "Original or certified compatible replacement.",
+        "tech": "LI-ION",
+        "quality": "NEW"
+      },
+      {
+        "title": "SOFTWARE",
+        "subtitle": "Updates, restore and system failures.",
+        "tech": "iOS/ANDROID",
+        "quality": "FIX"
+      }
+    ]
   }
 }

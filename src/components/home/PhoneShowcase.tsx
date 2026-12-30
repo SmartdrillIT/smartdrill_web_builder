@@ -3,14 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Cpu, Battery, Zap, ScanFace, FileCode2 } from "lucide-react";
+import { Cpu, Battery, ScanFace, CircuitBoard, DatabaseBackup, RefreshCw } from "lucide-react";
 
 import PhoneModel from "./PhoneModel";
 import InfoLabel from "./InfoLabel";
+import { useLanguage } from "@/context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const LABEL_META = [
+  { align: "left" as const, icon: ScanFace, className: "top-[-6%] left-[2%] md:top-[0%] md:-left-[92%] lg:-left-[105%]" },
+  { align: "left" as const, icon: CircuitBoard, className: "top-[34%] left-0 md:top-[24%] md:-left-[98%] lg:-left-[112%]" },
+  { align: "left" as const, icon: Cpu, className: "top-[52%] right-0 md:top-[46%] md:right-auto md:-left-[98%] lg:-left-[112%]" },
+  { align: "left" as const, icon: DatabaseBackup, className: "bottom-[4%] left-[2%] md:bottom-[-2%] md:-left-[92%] lg:-left-[105%]" },
+  { align: "right" as const, icon: Battery, className: "top-[12%] right-[2%] md:top-[36%] md:-right-[92%] lg:-right-[105%]" },
+  { align: "right" as const, icon: RefreshCw, className: "bottom-[-12%] right-[2%] md:bottom-[0%] md:-right-[92%] lg:-right-[105%]" },
+];
+
 export default function PhoneShowcase() {
+  const { t } = useLanguage();
+  const copy = t("showcase");
   const sectionRef = useRef<HTMLDivElement>(null);
   // 1. Añadimos un ref para el contenedor que hace el efecto "sticky"
   const contentRef = useRef<HTMLDivElement>(null); 
@@ -71,7 +83,7 @@ export default function PhoneShowcase() {
   return (
     // CAMBIO AQUÍ: Agregamos dark:bg-[#050505] y dark:text-[#f0f0f0]
     <div ref={sectionRef} className="relative h-[600vh] bg-white text-gray-900 overflow-clip font-sans transition-colors duration-300 w-full max-w-full">
-      <h2 className="sr-only">Componentes que reparamos</h2>
+      <h2 className="sr-only">{copy.srTitle}</h2>
       {/* Fuentes Syncopate/Space Mono: cargadas globalmente vía next/font en el layout */}
 
       {/* 6. Contenedor Sticky */}
@@ -84,12 +96,12 @@ export default function PhoneShowcase() {
         {/* FONDO: SERVICIO TÉCNICO (decorativo). Texto en pseudo-elemento para que no cuente como LCP. */}
         <div aria-hidden="true" className="absolute inset-0 w-full h-full pointer-events-none select-none z-0 opacity-5 flex flex-col justify-between py-10">
           <div
-            data-text="SERVICIO"
+            data-text={copy.bgA}
             className="before:block before:content-[attr(data-text)] before:text-center before:font-display before:font-bold before:text-[12vw] before:leading-none"
             style={{ color: isDestroyed ? "#EF4444" : "inherit", transition: "color 0.3s ease" }}
           />
           <div
-            data-text="TÉCNICO"
+            data-text={copy.bgB}
             className="before:block before:content-[attr(data-text)] before:text-center before:font-display before:font-bold before:text-[12vw] before:leading-none"
             style={{ color: isDestroyed ? "#EF4444" : "inherit", transition: "color 0.3s ease" }}
           />
@@ -100,25 +112,22 @@ export default function PhoneShowcase() {
           <PhoneModel isDestroyed={isDestroyed} p={0} />
 
           {/* ETIQUETAS */}
-          <div className="label-container opacity-0 absolute top-[-5%] left-[2%] md:-left-[100%]">
-            <InfoLabel align="left" icon={<ScanFace size="1.5rem" />} title="PANTALLAS" subtitle="Cambio de displays." tech="OLED/IPS" quality="A+" />
-          </div>
-          <div className="label-container opacity-0 absolute top-[35%] left-0 md:-left-[110%]">
-            <InfoLabel align="left" icon={<Zap size="1.5rem" />} title="PLACAS" subtitle="Reparación micro." tech="SMD" quality="PRO" />
-          </div>
-          <div className="label-container opacity-0 absolute bottom-[5%] left-[2%] md:-left-[100%]">
-            <InfoLabel align="left" icon={<FileCode2 size="1.5rem" />} title="DATOS" subtitle="Memorias/Cuentas" tech="NAND" quality="SECURE" />
-          </div>
-
-          <div className="label-container opacity-0 absolute top-[15%] right-[2%] md:-right-[100%]">
-            <InfoLabel align="right" icon={<Battery size="1.5rem" />} title="BATERÍAS" subtitle="Original/OEM" tech="Li-ion" quality="MAX" />
-          </div>
-          <div className="label-container opacity-0 absolute top-[55%] right-0 md:-right-[110%]">
-            <InfoLabel align="right" icon={<Cpu size="1.5rem" />} title="REBALLING" subtitle="BGA High Tech." tech="LAB" quality="IC" />
-          </div>
-          <div className="label-container opacity-0 absolute bottom-[-5%] right-[2%] md:-right-[100%]">
-            <InfoLabel align="right" icon={<Zap size="1.5rem" />} title="SOFTWARE" subtitle="Soporte avanzado." tech="OS" quality="FIX" />
-          </div>
+          {copy.items.map((item: { title: string; subtitle: string; tech: string; quality: string }, i: number) => {
+            const meta = LABEL_META[i];
+            const Icon = meta.icon;
+            return (
+              <div key={item.title} className={`label-container opacity-0 absolute z-50 ${meta.className}`}>
+                <InfoLabel
+                  align={meta.align}
+                  icon={<Icon size="1.5rem" />}
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  tech={item.tech}
+                  quality={item.quality}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

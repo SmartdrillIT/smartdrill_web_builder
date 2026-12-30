@@ -1,86 +1,107 @@
 "use client";
+
 import { motion } from "framer-motion";
 import { MapPin, ArrowRight, Clock } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import OpenStatusBadge from "@/components/layout/OpenStatusBadge";
 
 export default function LocationSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const content = t("location");
   const intro = t("locationIntro");
 
   return (
-    <section className="relative z-40 bg-[#f5f5f7] dark:bg-black border-t border-zinc-200 dark:border-zinc-900 transition-colors duration-500 py-24 md:py-32 overflow-hidden">
-      
-      {/* Fondo decorativo sutil */}
-      <div className="absolute top-0 right-0 w-[40%] h-[40%] bg-blue-500/5 dark:bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
+    <section
+      data-curtain
+      aria-labelledby="location-title"
+      className="sticky top-0 z-40 flex min-h-screen w-full flex-col justify-center overflow-x-clip bg-[#F5F7FA] pt-[104px] pb-[116px] text-zinc-900 md:pt-[108px] md:pb-[112px]"
+    >
+      {/* Fondo decorativo muy sutil (la sección conserva su fondo sólido opaco) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 h-[42%] w-[42%] rounded-full bg-blue-500/5 blur-[120px]"
+      />
 
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header estilo Cupertino */}
-        <header className="mb-16 md:mb-20">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+      <div className="relative mx-auto w-full max-w-7xl px-6 md:px-10">
+        <header className="mx-auto mb-9 max-w-4xl text-center md:mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex items-center gap-3 text-blue-600 dark:text-blue-400 mb-4"
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-600/15 bg-blue-600/10 px-3.5 py-1.5 text-blue-700"
           >
-            <div className="p-2 bg-blue-600/10 rounded-lg">
-              <MapPin size="1.25rem" />
-            </div>
-            <span className="text-sm font-bold uppercase tracking-[0.2em]">{content.title}</span>
+            <MapPin size="1rem" />
+            <span className="text-[0.7rem] font-bold uppercase tracking-[0.22em]">
+              {content.title}
+            </span>
           </motion.div>
-          
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+
+          <motion.h2
+            id="location-title"
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold tracking-tighter text-zinc-900 dark:text-white leading-tight"
+            transition={{ delay: 0.05 }}
+            className="text-[clamp(2.2rem,5.4vw,4.4rem)] font-bold leading-[1.02] tracking-[-0.045em] text-zinc-900"
           >
-            {intro.a} <br className="hidden md:block" />
+            {intro.a}{" "}
+            <br className="hidden lg:block" />
             {intro.b}
           </motion.h2>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-          
-          {/* Tarjeta de Información Estilo "Bento" */}
-          <motion.div 
-            className="flex flex-col justify-between p-10 md:p-12 bg-white dark:bg-[#161617] border border-zinc-200 dark:border-white/5 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.04)] dark:shadow-none"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-8">
+          {/* Tarjeta blanca de información */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col justify-between rounded-[2.25rem] border border-zinc-200/80 bg-white p-8 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)] md:rounded-[2.5rem] md:p-10"
           >
-            <div className="space-y-12">
+            <div className="space-y-8 md:space-y-10">
               {/* Dirección */}
-              <div className="group">
-                <h3 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em] mb-4">{content.baseTitle}</h3>
-                <p className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight leading-snug">
-                  <span className="text-blue-600 dark:text-blue-500">{content.addressCode}</span><br/>
-                  {content.addressStreet}<br/>
-                  <span className="text-zinc-400 dark:text-zinc-500">{content.addressCity}</span>
+              <div>
+                <h3 className="mb-3 text-[0.68rem] font-bold uppercase tracking-[0.24em] text-zinc-400">
+                  {content.baseTitle}
+                </h3>
+                <p className="text-[1.55rem] font-bold leading-snug tracking-tight text-zinc-900 md:text-[1.9rem]">
+                  <span className="text-blue-600">{content.addressCode}</span>{" "}
+                  {content.addressStreet}
+                  <br />
+                  <span className="text-zinc-400">{content.addressCity}</span>
                 </p>
               </div>
 
-              {/* Horarios Estilo Widget de iOS */}
+              {/* Horarios */}
               <div>
-                <div className="flex items-center justify-between gap-3 mb-6">
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Clock size="1rem" className="text-blue-600" />
-                    <h3 className="text-xs font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-[0.2em]">{content.scheduleTitle}</h3>
+                    <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.24em] text-zinc-400">
+                      {content.scheduleTitle}
+                    </h3>
                   </div>
                   <OpenStatusBadge />
                 </div>
-                <div className="space-y-4 max-w-sm">
+
+                <div className="max-w-md space-y-3">
                   {[
-                    { day: content.days.week, time: "09:00 — 18:00" },
-                    { day: content.days.saturday, time: "10:00 — 14:00" },
-                    { day: content.days.sunday, time: content.status.closed, closed: true }
-                  ].map((row, i) => (
-                    <div key={i} className="flex justify-between items-center group">
-                      <span className="text-zinc-600 dark:text-zinc-400 font-medium">{row.day}</span>
-                      <span className={`font-bold tracking-tight ${row.closed ? 'text-zinc-300 dark:text-zinc-700 italic' : 'text-zinc-900 dark:text-white'}`}>
+                    { day: content.days.week, time: "09:00 - 18:00" },
+                    { day: content.days.saturday, time: "10:00 - 14:00" },
+                    {
+                      day: content.days.sunday,
+                      time: content.status.closed,
+                      closed: true,
+                    },
+                  ].map((row) => (
+                    <div key={row.day} className="flex items-center justify-between gap-4">
+                      <span className="font-medium text-zinc-600">{row.day}</span>
+                      <span
+                        className={`text-right font-bold tracking-tight ${
+                          row.closed ? "italic text-zinc-400" : "text-zinc-900"
+                        }`}
+                      >
                         {row.time}
                       </span>
                     </div>
@@ -89,44 +110,43 @@ export default function LocationSection() {
               </div>
             </div>
 
-            {/* Botón Estilo Pro */}
-            <div className="pt-12">
-              <a 
-                href="https://www.google.com/maps/search/?api=1&query=-0.268841,-78.527817" 
-                target="_blank" 
+            <div className="pt-8 md:pt-10">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=-0.268841,-78.527817"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-zinc-900 dark:bg-white text-white dark:text-black px-10 py-4 rounded-full font-bold text-sm hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-all group"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-zinc-900 px-8 py-3.5 text-sm font-bold text-white shadow-[0_18px_36px_-18px_rgba(0,0,0,0.55)] transition-all duration-300 hover:scale-[1.02] hover:bg-black active:scale-95"
               >
-                {content.cta} 
-                <ArrowRight size="1.125rem" className="group-hover:translate-x-1 transition-transform" />
+                {content.cta}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
           </motion.div>
 
-          {/* Mapa con Estilo Cinematográfico */}
-          <motion.div 
-            className="w-full h-[31.25rem] lg:h-auto rounded-[2.5rem] overflow-hidden border border-zinc-200 dark:border-white/5 relative group"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+          {/* Mapa embebido de Google Maps */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="group relative h-[20rem] w-full overflow-hidden rounded-[2.25rem] border border-zinc-200/80 bg-white shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)] sm:h-[24rem] lg:h-auto lg:min-h-[26rem]"
           >
-            <iframe 
-              src={`https://maps.google.com/maps?q=-0.268841,-78.527817&hl=es&z=17&output=embed`} 
-              title="Mapa de ubicación Smart Drill"
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen={true} 
-              loading="lazy" 
+            <iframe
+              src={`https://maps.google.com/maps?q=-0.268841,-78.527817&hl=${language}&z=17&output=embed`}
+              title={content.mapTitle}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="grayscale-[0.4] dark:invert dark:grayscale-[0.9] dark:contrast-[1.1] transition-all duration-1000 group-hover:grayscale-0 dark:group-hover:grayscale-[0.2]"
+              className="absolute inset-0 h-full w-full grayscale-[0.35] transition-all duration-700 group-hover:grayscale-0"
             />
-            
-            {/* Overlay sutil para suavizar bordes del mapa */}
-            <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-black/5 dark:ring-white/5 rounded-[2.5rem]" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-black/5"
+            />
           </motion.div>
-
         </div>
       </div>
     </section>

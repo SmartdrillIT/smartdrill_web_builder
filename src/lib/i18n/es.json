@@ -27,7 +27,15 @@
     "opensToday": "abre hoy {time}",
     "opensTomorrow": "abre mañana {time}",
     "opensDay": "abre {day} {time}",
-    "weekdays": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
+    "weekdays": [
+      "Dom",
+      "Lun",
+      "Mar",
+      "Mié",
+      "Jue",
+      "Vie",
+      "Sáb"
+    ]
   },
   "mascot": {
     "name": "SmartDrill",
@@ -50,7 +58,8 @@
         "title": "Claridad y estimación",
         "desc": "Te entregamos el diagnóstico y el precio exacto; tú tienes la última palabra antes de intervenir el equipo."
       }
-    ]
+    ],
+    "alt": "Manos sosteniendo dos teléfonos"
   },
   "handsRepair": {
     "title": "Lo que hacemos en el local",
@@ -72,16 +81,24 @@
         "title": "Desbloqueos y cuentas Google",
         "desc": "Cuentas y bloqueos resueltos de forma segura."
       }
-    ]
+    ],
+    "alt": "iPhones reparados en el local"
   },
   "handsTrust": {
     "title": "Diagnóstico profundo y precio exacto",
     "desc": "Analizamos tu equipo a nivel de componentes para encontrar la raíz real de la falla. Te decimos el precio exacto de la reparación antes de tocarlo: sin sorpresas, sin costos ocultos.",
     "cta": "Pedir mi diagnóstico",
     "stats": [
-      { "value": "Gratis", "label": "Diagnóstico inicial" },
-      { "value": "Exacto", "label": "Precio por adelantado" }
-    ]
+      {
+        "value": "Gratis",
+        "label": "Diagnóstico inicial"
+      },
+      {
+        "value": "Exacto",
+        "label": "Precio por adelantado"
+      }
+    ],
+    "alt": "Manos entregando un equipo reparado"
   },
   "repairModal": {
     "title": "¿Qué le sucede a tu equipo?",
@@ -96,7 +113,10 @@
     },
     "placeholder": "Otro problema o detalle...",
     "cta": "Cotizar por WhatsApp",
-    "whatsappMessage": "Hola! Me gustaría cotizar el arreglo de un: *{model}*\n\n *Problemas detectados:*\n{issues}\n\n¿Me podrían dar un precio estimado?"
+    "whatsappMessage": "Hola! Me gustaría cotizar el arreglo de un: *{model}*\n\n *Problemas detectados:*\n{issues}\n\n¿Me podrían dar un precio estimado?",
+    "close": "Cerrar",
+    "detailLabel": "Detalle adicional",
+    "generalIssue": "Revisión técnica general"
   },
   "servicesSection": {
     "title": "Servicios"
@@ -124,7 +144,7 @@
         "desc": "Si te olvidaste tu cuenta te ayudamos a recuperarla."
       },
       {
-        "title": "Diagnóstico rápido",
+        "title": "Diagnóstico / Evaluación",
         "desc": "Evaluación profesional detallada sin compromiso."
       },
       {
@@ -148,7 +168,8 @@
     "status": {
       "closed": "Cerrado / Offline"
     },
-    "cta": "Cómo llegar"
+    "cta": "Cómo llegar",
+    "mapTitle": "Mapa de ubicación Smart Drill"
   },
   "footer": {
     "brand": "Smart Drill",
@@ -157,7 +178,7 @@
     "contactTitle": "Contacto",
     "address": "Av. Principal 123, Ciudad",
     "phone": "+593 0987980898",
-    "copyright": "© {year} Smart Drill Servicio Técnico. Todos los derechos reservados.",
+    "copyright": "© {year} Smart Drill Servicio. Todos los derechos reservados.",
     "links": {
       "privacy": "Privacidad",
       "terms": "Términos"
@@ -178,24 +199,66 @@
     "ctaDesc": "Trae tu equipo hoy. Lo dejamos como nuevo.",
     "ctaButton": "Contactar por WhatsApp",
     "philosophy": [
-      { "title": "Diagnóstico Exacto", "text": "Herramientas de última generación para encontrar el problema real." },
-      { "title": "Calidad Original", "text": "Usamos pantallas OLED, AMOLED y componentes de la más alta fidelidad." },
-      { "title": "Garantía Total", "text": "Tu tranquilidad es primero. Cada reparación está respaldada." }
+      {
+        "title": "Diagnóstico Exacto",
+        "text": "Herramientas de última generación para encontrar el problema real."
+      },
+      {
+        "title": "Calidad Original",
+        "text": "Usamos pantallas OLED, AMOLED y componentes de la más alta fidelidad."
+      },
+      {
+        "title": "Garantía Total",
+        "text": "Tu tranquilidad es primero. Cada reparación está respaldada."
+      }
     ],
     "process": [
-      { "title": "Diagnóstico", "desc": "Evaluamos tu equipo a fondo para darte un presupuesto exacto." },
-      { "title": "Reparación", "desc": "Técnicos aplican micro-soldadura con precisión quirúrgica." },
-      { "title": "Entrega", "desc": "Testeamos todas las funciones antes de devolvértelo." }
+      {
+        "title": "Diagnóstico",
+        "desc": "Evaluamos tu equipo a fondo para darte un presupuesto exacto."
+      },
+      {
+        "title": "Reparación",
+        "desc": "Técnicos aplican micro-soldadura con precisión quirúrgica."
+      },
+      {
+        "title": "Entrega",
+        "desc": "Testeamos todas las funciones antes de devolvértelo."
+      }
     ],
     "services": [
-      { "title": "Google", "desc": "Si te olvidaste tu cuenta Google, te ayudamos." },
-      { "title": "Mantenimiento", "desc": "Tratamiento de placas y conectores tras contacto con líquidos." },
-      { "title": "Reparación PC", "desc": "Diagnóstico y reparación de hardware/software multimarcas." },
-      { "title": "Pin de Carga", "desc": "Cambio de pin y placas de carga para Android y iOS." },
-      { "title": "Baterías", "desc": "Cambio de baterías para todos los modelos Android y iOS." },
-      { "title": "Micro Soldadura", "desc": "Cambios de FPC, IC de carga, condensadores y filtros." },
-      { "title": "Pantallas", "desc": "Cambio de display calidad OLED, AMOLED y Original." },
-      { "title": "Reballing", "desc": "Soldadura de componentes (CPU, memoria) en placa base." }
+      {
+        "title": "Google",
+        "desc": "Si te olvidaste tu cuenta Google, te ayudamos."
+      },
+      {
+        "title": "Mantenimiento",
+        "desc": "Tratamiento de placas y conectores tras contacto con líquidos."
+      },
+      {
+        "title": "Reparación PC",
+        "desc": "Diagnóstico y reparación de hardware/software multimarcas."
+      },
+      {
+        "title": "Pin de Carga",
+        "desc": "Cambio de pin y placas de carga para Android y iOS."
+      },
+      {
+        "title": "Baterías",
+        "desc": "Cambio de baterías para todos los modelos Android y iOS."
+      },
+      {
+        "title": "Micro Soldadura",
+        "desc": "Cambios de FPC, IC de carga, condensadores y filtros."
+      },
+      {
+        "title": "Pantallas",
+        "desc": "Cambio de display calidad OLED, AMOLED y Original."
+      },
+      {
+        "title": "Reballing",
+        "desc": "Soldadura de componentes (CPU, memoria) en placa base."
+      }
     ]
   },
   "contact": {
@@ -214,7 +277,16 @@
     "correoDesc": "Para consultas formales o empresas.",
     "ubiTitle": "Ubicación",
     "ubiDesc": "Visítanos en nuestro laboratorio.",
-    "verMapa": "Ver en Mapas"
+    "verMapa": "Ver en Mapas",
+    "addressTitle": "Dirección Principal",
+    "addressLine": "S15-190 P.V. Maldonado",
+    "scheduleA": "Horario de",
+    "scheduleB": "Atención.",
+    "hoursWeek": "Lunes a Viernes",
+    "hoursSaturday": "Sábados",
+    "hoursSunday": "Domingo",
+    "closedLabel": "Cerrado",
+    "directions": "Cómo llegar"
   },
   "brands": {
     "heroA": "Todas las marcas.",
@@ -222,7 +294,20 @@
     "available": "Modelos Disponibles",
     "search": "Buscar tu dispositivo...",
     "launches": "Lanzamientos",
-    "diagnosis": "Diagnóstico"
+    "diagnosis": "Diagnóstico",
+    "models": "modelos",
+    "all": "Todos",
+    "noResults": "No encontramos modelos con esa búsqueda.",
+    "noResultsHint": "Prueba con otro nombre o revisa todos los años disponibles.",
+    "clearFilters": "Limpiar filtros",
+    "hintBrands": "Toca una marca para ver los modelos que reparamos",
+    "hintModels": "Toca un modelo para cotizar su diagnóstico",
+    "hintYears": "Desliza para filtrar por año",
+    "stepBrand": "Marca",
+    "stepModel": "Modelo",
+    "stepDiagnosis": "Diagnóstico",
+    "backToBrands": "Volver a marcas",
+    "clearSearch": "Limpiar búsqueda"
   },
   "palette": {
     "searchPlaceholder": "Busca tu dispositivo para reparar...",
@@ -247,7 +332,7 @@
     "name": "Smart Drill Asistente",
     "placeholder": "Escribe tu mensaje...",
     "empty": "Respuesta vacía del servidor.",
-    "error": "Error de conexión. Verifica que el servidor esté corriendo.",
+    "error": "No pude conectarme con el asistente. Intenta de nuevo o escríbenos por WhatsApp.",
     "close": "Cerrar chat",
     "open": "Abrir chat",
     "send": "Enviar mensaje"
@@ -265,5 +350,75 @@
   "navMobile": {
     "home": "INICIO",
     "swipe": "Desliza"
+  },
+  "scrollHint": "Desliza para descubrir",
+  "editorial": {
+    "badge": "Smart Drill · Servicio técnico",
+    "imgAlt": "Mano sosteniendo un iPhone con la Biblioteca de apps de iOS abierta",
+    "titleA": "Tu equipo,",
+    "titleB": "en buenas",
+    "titleC": "manos.",
+    "desc": "Pantallas, baterías, carga, software y microsoldadura. Diagnóstico claro y reparación con garantía para celulares y computadoras.",
+    "chips": [
+      "Diagnóstico claro",
+      "Repuestos de calidad",
+      "Garantía"
+    ],
+    "scrollCta": "Desliza para ver más"
+  },
+  "gallery": {
+    "ariaLabel": "Galería de proyectos del taller",
+    "titleA": "Nuestro trabajo,",
+    "titleB": "de cerca.",
+    "subtitle": "Diagnóstico, microsoldadura y reparación de precisión. Así se ve cada equipo en nuestras manos.",
+    "primaryCta": "Agenda tu diagnóstico",
+    "secondaryCta": "Conoce los servicios",
+    "openProject": "Ver proyecto",
+    "next": "Siguiente proyecto",
+    "back": "Volver al carrusel",
+    "of": "de"
+  },
+  "showcase": {
+    "srTitle": "Componentes que reparamos",
+    "bgA": "SERVICIO",
+    "bgB": "TÉCNICO",
+    "items": [
+      {
+        "title": "PANTALLAS",
+        "subtitle": "OLED, AMOLED y LCD. Originales y compatibles.",
+        "tech": "OLED/LCD",
+        "quality": "NUEVA"
+      },
+      {
+        "title": "PLACAS",
+        "subtitle": "Microsoldadura y diagnóstico de placa base.",
+        "tech": "SMD",
+        "quality": "LAB"
+      },
+      {
+        "title": "REBALLING",
+        "subtitle": "Resoldado de chips BGA.",
+        "tech": "BGA",
+        "quality": "IC"
+      },
+      {
+        "title": "DATOS",
+        "subtitle": "Recuperación y transferencia de información.",
+        "tech": "NAND",
+        "quality": "SEGURO"
+      },
+      {
+        "title": "BATERÍAS",
+        "subtitle": "Reemplazo original o compatible certificada.",
+        "tech": "LI-ION",
+        "quality": "NUEVA"
+      },
+      {
+        "title": "SOFTWARE",
+        "subtitle": "Actualización, restauración y fallas de sistema.",
+        "tech": "iOS/ANDROID",
+        "quality": "FIX"
+      }
+    ]
   }
 }

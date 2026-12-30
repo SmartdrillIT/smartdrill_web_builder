@@ -64,22 +64,28 @@ export default function RepairHands() {
   const trust = t("handsTrust");
 
   return (
-    <section className="relative w-full max-w-full overflow-x-clip bg-white">
+    <section
+      data-curtain
+      aria-labelledby="hands-title"
+      className="sticky top-0 z-30 flex min-h-screen w-full max-w-full flex-col justify-center overflow-x-clip bg-white pb-[128px] text-zinc-900"
+    >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-16 md:grid-cols-2 md:py-24">
         <div className="flex justify-center">
-          {/* Animación WebP: <img> directo para no perder la animación */}
           <img
             src="/manos-reparacion.webp"
-            alt="Manos reparando un celular"
-            width={480}
-            height={335}
+            alt={content.alt}
+            width={960}
+            height={616}
             loading="lazy"
             decoding="async"
             className="h-[20rem] w-full max-w-[32rem] rounded-[2rem] object-contain md:h-[24rem]"
           />
         </div>
         <div className="text-center md:text-left">
-          <h2 className="text-4xl font-bold tracking-tight text-zinc-900 md:text-5xl">
+          <h2
+            id="hands-title"
+            className="text-4xl font-bold tracking-tight text-zinc-900 md:text-5xl"
+          >
             {content.title}
           </h2>
           <p className="mt-4 text-lg text-zinc-500">{content.desc}</p>
@@ -104,7 +110,7 @@ export default function RepairHands() {
         <div className="flex justify-center">
           <img
             src="/iphones-taller.webp"
-            alt="iPhones reparados en el local"
+            alt={repair.alt}
             width={480}
             height={270}
             loading="lazy"
@@ -138,7 +144,7 @@ export default function RepairHands() {
         <div className="flex justify-center self-end">
           <img
             src="/manos-garantia.webp"
-            alt="Manos entregando un equipo reparado"
+            alt={trust.alt}
             width={480}
             height={335}
             loading="lazy"

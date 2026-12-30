@@ -78,7 +78,7 @@ export default function PhoneModel({ isDestroyed }: { isDestroyed: boolean; p: n
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
         <div className="relative w-[clamp(2.5rem,15vw,4rem)] h-[clamp(2.5rem,15vw,4rem)] bg-gradient-to-br from-zinc-700 to-zinc-900 rounded-md border-2 border-zinc-500 shadow-[0_0_15px_rgba(0,0,0,1)] flex flex-col items-center justify-center z-10">
           <Cpu className="text-zinc-400 w-[clamp(1rem,4vw,1.25rem)] h-[clamp(1rem,4vw,1.25rem)] mb-1 opacity-50" />
-          <span className="text-[clamp(0.5rem,2.5vw,0.625rem)] text-white font-bold font-display tracking-widest">M4</span>
+          <span className="text-[clamp(0.5rem,2.5vw,0.625rem)] text-white font-bold font-display tracking-widest">CPU</span>
         </div>
         <div className="absolute bottom-4 left-4 flex gap-1">
           <div className="w-[clamp(0.1875rem,1vw,0.25rem)] h-[clamp(0.25rem,1.5vw,0.375rem)] bg-amber-600 rounded-sm" />
