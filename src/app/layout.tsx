@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: "SmartDrill",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image-1200x630.jpg",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: "SmartDrill | Servicio Técnico de Celulares y Computadoras",
     description:
       "Reparación de hardware y software de celulares, tablets y computadoras con garantía.",
-    images: ["/og-image.jpg"],
+    images: ["/og-image-1200x630.jpg"],
   },
   // Se activa sola cuando definas NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION en tu hosting.
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
