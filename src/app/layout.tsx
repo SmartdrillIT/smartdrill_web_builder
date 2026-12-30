@@ -37,7 +37,7 @@ const techFont = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://smartdrill.net"),
   title: {
     default: "SmartDrill | Servicio Técnico de Celulares y Computadoras",
     template: "%s | SmartDrill",
@@ -52,11 +52,11 @@ export const metadata: Metadata = {
       "Reparación de hardware y software de celulares, tablets y computadoras. Pantallas, baterías, pines de carga y micro soldadura con garantía.",
     type: "website",
     locale: "es_EC",
-    url: "/",
+    url: "https://smartdrill.net/",
     siteName: "SmartDrill",
     images: [
       {
-        url: "/og-image-1200x630.jpg",
+        url: "https://smartdrill.net/og-image.jpg",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: "SmartDrill | Servicio Técnico de Celulares y Computadoras",
     description:
       "Reparación de hardware y software de celulares, tablets y computadoras con garantía.",
-    images: ["/og-image-1200x630.jpg"],
+    images: ["https://smartdrill.net/og-image.jpg"],
   },
   // Se activa sola cuando definas NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION en tu hosting.
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
