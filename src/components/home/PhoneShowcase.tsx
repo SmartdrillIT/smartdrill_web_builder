@@ -7,9 +7,14 @@ import { Cpu, Battery, ScanFace, CircuitBoard, DatabaseBackup, RefreshCw } from 
 
 import PhoneModel from "./PhoneModel";
 import InfoLabel from "./InfoLabel";
+import PhoneScrollVideo from "./PhoneScrollVideo";
 import { useLanguage } from "@/context/LanguageContext";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// El diseño SVG original del teléfono queda deshabilitado por el momento.
+// Cambia esta bandera a `true` para volver a activarlo sin tocar su código.
+const ENABLE_SVG_PHONE_SHOWCASE = false;
 
 const LABEL_META = [
   { align: "left" as const, icon: ScanFace, className: "top-[-6%] left-[2%] md:top-[0%] md:-left-[92%] lg:-left-[105%]" },
@@ -21,6 +26,13 @@ const LABEL_META = [
 ];
 
 export default function PhoneShowcase() {
+  if (!ENABLE_SVG_PHONE_SHOWCASE) {
+    return <PhoneScrollVideo />;
+  }
+  return <SvgPhoneShowcase />;
+}
+
+function SvgPhoneShowcase() {
   const { t } = useLanguage();
   const copy = t("showcase");
   const sectionRef = useRef<HTMLDivElement>(null);

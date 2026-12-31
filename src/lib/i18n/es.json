@@ -419,6 +419,53 @@
         "tech": "iOS/ANDROID",
         "quality": "FIX"
       }
+    ],
+    "balloon": [
+      {
+        "eyebrow": "",
+        "title": "Bienvenido al cambio",
+        "subtitle": ""
+      },
+      {
+        "eyebrow": "SE CAMBIA",
+        "title": "Batería y micrófonos",
+        "subtitle": ""
+      },
+      {
+        "eyebrow": "SE CAMBIA",
+        "title": "Parlante, cámaras y antenas",
+        "subtitle": ""
+      },
+      {
+        "eyebrow": "SE CAMBIA",
+        "title": "Pantallas",
+        "subtitle": ""
+      },
+      {
+        "eyebrow": "SE CAMBIA",
+        "title": "Flex, pin y placa de carga",
+        "subtitle": ""
+      },
+      {
+        "eyebrow": "SE CAMBIA",
+        "title": "Cajas de chip y botones",
+        "subtitle": "Bandeja incluida"
+      },
+      {
+        "eyebrow": "SERVICIO TÉCNICO",
+        "title": "Mantenimiento y secado",
+        "subtitle": ""
+      },
+      {
+        "eyebrow": "SERVICIO TÉCNICO",
+        "title": "Recuperación con seguridad",
+        "subtitle": "Si quedó bloqueado"
+      },
+      {
+        "eyebrow": "DESCUBRE MÁS",
+        "title": "Sigue descubriendo nuestros servicios",
+        "subtitle": "Desliza para ver más"
+      }
     ]
   }
 }
